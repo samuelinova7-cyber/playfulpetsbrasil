@@ -1,0 +1,8 @@
+{
+  "name": "PlayFul Pets Brasil",
+  "description": "Pet Shop, Farmácia Pet, Rações Super Premium, Lava Pet e Banho & Tosa na Rua Francisco Derosso, 5811 em Curitiba, PR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

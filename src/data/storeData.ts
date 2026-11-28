@@ -1,0 +1,591 @@
+export type ProductCategory =
+  | 'Todos'
+  | 'Rações & Petiscos'
+  | 'Saúde & Proteção'
+  | 'Brinquedos & Mimos';
+
+export interface Product {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: Exclude<ProductCategory, 'Todos'>;
+  tag?: string;
+  originalPrice?: number;
+  price: number;
+  image: string;
+  imageAlt: string;
+}
+
+export interface PetService {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  highlights: string[];
+}
+
+export interface GroomingPackage {
+  id: string;
+  name: string;
+  sizeLabel: string;
+  price: number;
+  tag: string;
+  includes: string[];
+  bodyClipInfo: string;
+}
+
+export interface PackagePolicyBlock {
+  id: string;
+  title: string;
+  items: string[];
+}
+
+export interface StoryChapter {
+  id: string;
+  number: string;
+  title: string;
+  text: string;
+}
+
+export interface Differentiator {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface BrandValue {
+  title: string;
+  description: string;
+}
+
+export interface GoogleReview {
+  id: string;
+  author: string;
+  petInfo: string;
+  rating: number;
+  text: string;
+  dateLabel: string;
+}
+
+export interface InstagramReel {
+  id: string;
+  title: string;
+  topic: string;
+  duration: string;
+  image: string;
+  imageAlt: string;
+  url: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface SocialNotification {
+  id: string;
+  type: 'purchase' | 'review' | 'whatsapp';
+  message: string;
+  timeLabel: string;
+}
+
+export const MEDIA_ASSETS = {
+  logoUrl:
+    'https://res.cloudinary.com/ojr5viii/image/upload/v1795826002/WhatsApp_Image_2026-11-27_at_8.14.01_PM.jpg',
+  heroVideoUrl:
+    'https://res.cloudinary.com/ojr5viii/video/upload/v1795825641/Pets_interacting_and_logo_shining_38a4c88d.mp4',
+  productsVideoUrl:
+    'https://res.cloudinary.com/ojr5viii/video/upload/v1795825641/Pets_moving_and_interacting_6b14b3ff.mp4',
+  storyVideoUrl:
+    'https://res.cloudinary.com/ojr5viii/video/upload/v1795825640/Pets_moving_and_logo_shining_9e6c0173.mp4',
+  groomingVideoUrl:
+    'https://res.cloudinary.com/ojr5viii/video/upload/v1795825641/Pet_movements_interacting_profes__c6736dfa.mp4',
+  plansVideoUrl:
+    'https://res.cloudinary.com/oxqe07mg/video/upload/v1795896786/WhatsApp_Video_2026-11-28_at_4.24.46_PM.mp4',
+  instagramBannerImageUrl:
+    'https://res.cloudinary.com/ojr5viii/image/upload/v1795825390/WhatsApp_Image_2026-11-27_at_7.52.38_PM.jpg',
+  locationImageUrl:
+    'https://res.cloudinary.com/ojr5viii/image/upload/v1795826002/WhatsApp_Image_2026-11-27_at_7.52.39_PM.jpg',
+};
+
+export const STORE_GALLERY_PHOTOS: string[] = [
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898296/WhatsApp_Image_2026-11-28_at_5.34.01_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898286/WhatsApp_Image_2026-11-28_at_5.34.14_PM_2.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898287/WhatsApp_Image_2026-11-28_at_5.34.08_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898287/WhatsApp_Image_2026-11-28_at_5.34.10_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898287/WhatsApp_Image_2026-11-28_at_5.34.09_PM_1.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898286/WhatsApp_Image_2026-11-28_at_5.34.13_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898287/WhatsApp_Image_2026-11-28_at_5.34.10_PM_1.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898286/WhatsApp_Image_2026-11-28_at_5.34.12_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898288/WhatsApp_Image_2026-11-28_at_5.34.09_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898288/WhatsApp_Image_2026-11-28_at_5.34.05_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898286/WhatsApp_Image_2026-11-28_at_5.34.11_PM.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898286/WhatsApp_Image_2026-11-28_at_5.34.14_PM_1.jpg',
+  'https://res.cloudinary.com/oxqe07mg/image/upload/v1795898286/WhatsApp_Image_2026-11-28_at_5.34.14_PM.jpg',
+];
+
+export const BRAND_INFO = {
+  name: 'PlayFul Pets Brasil',
+  instagramHandle: '@playfulpetsbrasil',
+  instagramUrl: 'https://instagram.com/playfulpetsbrasil',
+  address: 'Rua Francisco Derosso, 5811 – Curitiba, PR',
+  neighborhood: 'Xaxim / Boqueirão, Curitiba – PR',
+  whatsappDisplay: '(41) 99712-7832',
+  whatsappNumber: '5541997127832',
+  googleReviewUrl:
+    'https://www.google.com/search?q=PlayFul+Pets+Brasil+Rua+Francisco+Derosso+5811+Curitiba',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Derosso+5811+Curitiba+PR',
+  wazeUrl:
+    'https://waze.com/ul?q=Rua%20Francisco%20Derosso%205811%20Curitiba%20PR&navigate=yes',
+  mapsEmbedUrl:
+    'https://maps.google.com/maps?q=Rua%20Francisco%20Derosso%205811%20Curitiba%20PR&t=&z=16&ie=UTF8&iwloc=&output=embed',
+};
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function formatBRL(value: number): string {
+  return value.toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  });
+}
+
+export const PRODUCT_CATEGORIES: ProductCategory[] = [
+  'Todos',
+  'Rações & Petiscos',
+  'Saúde & Proteção',
+  'Brinquedos & Mimos',
+];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 'kit-alimentacao-completa-caes',
+    name: 'Kit Alimentação Completa (Cães)',
+    subtitle:
+      'Combinação focada no controle de peso e nutrição diária para cães de pequeno porte. Contém ração seca Premier Nutrição Clínica Obesidade, sachê Premier Obesidade (85g), petisco natural Crisp (carne, batata-doce e cenoura) e Premier Cookie Fit (250g).',
+    category: 'Rações & Petiscos',
+    tag: 'Controle de Peso',
+    originalPrice: 147.79,
+    price: 139.99,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1795896783/WhatsApp_Image_2026-11-28_at_4.28.51_PM.jpg',
+    imageAlt:
+      'Kit Alimentação Completa para cães com Premier Nutrição Clínica Obesidade, sachê, petisco Crisp e Premier Cookie Fit',
+  },
+  {
+    id: 'kit-diversao-tambem-e-cuidado',
+    name: 'Kit Diversão Também é Cuidado (Brinquedos)',
+    subtitle:
+      'Conjunto de enriquecimento ambiental e interação para cães. Inclui um bichinho de pelúcia (burrinho), um osso azul de silicone, uma bola azul texturizada com cravos e uma bola interativa vermelha recarregável via cabo USB.',
+    category: 'Brinquedos & Mimos',
+    tag: 'Enriquecimento',
+    originalPrice: 135.0,
+    price: 125.0,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1795896783/WhatsApp_Image_2026-11-28_at_4.28.51_PM_1.jpg',
+    imageAlt:
+      'Kit Diversão Também é Cuidado com pelúcia burrinho, osso azul de silicone, bola com cravos e bola interativa USB',
+  },
+  {
+    id: 'kit-sabor-e-cuidado-gatos',
+    name: 'Kit Sabor e Cuidado (Gatos)',
+    subtitle:
+      'Voltado para a saúde urinária e controle de bolas de pelo em felinos. Acompanha ração seca Premier Nutrição Clínica Urinário, sachê Premier Urinário, petiscos Crisp (iscas de salmão), Coots Nuggets Hairball Control e patê cremoso ChuChups (4 unidades de 15g).',
+    category: 'Rações & Petiscos',
+    tag: 'Especial Gatos',
+    originalPrice: 153.2,
+    price: 145.99,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1795896783/WhatsApp_Image_2026-11-28_at_4.28.51_PM_2.jpg',
+    imageAlt:
+      'Kit Sabor e Cuidado para gatos com Premier Nutrição Clínica Urinário, sachê, Crisp salmão, Coots Nuggets e ChuChups',
+  },
+  {
+    id: 'kit-momento-do-mimo-caes',
+    name: 'Kit Momento do Mimo (Cães)',
+    subtitle:
+      'Linha completa da Special Dog Ultralife para alimentação e agrados. Contém ração seca Special Dog, biscoitos assados de frutas vermelhas (250g), bifinhos sabor carne (400g), além de um sachê (100g) e um patê (100g).',
+    category: 'Rações & Petiscos',
+    tag: 'Special Dog Ultralife',
+    originalPrice: 100.1,
+    price: 94.99,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1795896783/WhatsApp_Image_2026-11-28_at_4.28.52_PM.jpg',
+    imageAlt:
+      'Kit Momento do Mimo para cães com Special Dog Ultralife, biscoitos de frutas vermelhas, bifinhos, sachê e patê',
+  },
+  {
+    id: 'kit-protecao-em-dia',
+    name: 'Kit Proteção em Dia (Cães 20,1 a 40 kg)',
+    subtitle:
+      'Combo preventivo contra parasitas e suplementação. Inclui antipulgas e carrapatos Simparic 80mg (3 comprimidos), vermífugo Therax Plus (4 comprimidos) e suplemento Ômex 3 1.100mg (30 cápsulas).',
+    category: 'Saúde & Proteção',
+    tag: 'Cães 20,1 a 40 kg',
+    originalPrice: 445.0,
+    price: 399.0,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1795896783/WhatsApp_Image_2026-11-28_at_4.28.52_PM_1.jpg',
+    imageAlt:
+      'Kit Proteção em Dia para cães de 20,1 a 40 kg com Simparic 80mg, Therax Plus e Ômex 3',
+  },
+  {
+    id: 'kit-primeiros-socorros-alergias',
+    name: 'Kit Primeiro Socorros – Alergias e Ferimentos (Cães e Gatos)',
+    subtitle:
+      'Cuidados tópicos e orais de emergência. Contém pomada antisséptica e cicatrizante Saralogo, suplemento polivitamínico Antitóxico UCB Oral, anti-inflamatório e antialérgico Biodex e seringa pré e probiótica PróPet Plus (14g).',
+    category: 'Saúde & Proteção',
+    tag: 'Oferta válida até 30/10',
+    originalPrice: 108.0,
+    price: 101.99,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1795896783/WhatsApp_Image_2026-11-28_at_4.28.52_PM_2.jpg',
+    imageAlt:
+      'Kit Primeiros Socorros Alergias e Ferimentos com Saralogo, Antitóxico UCB Oral, Biodex e PróPet Plus',
+  },
+  {
+    id: 'kit-primeiros-socorros-intoxicacao',
+    name: 'Kit Primeiros Socorros – Intoxicação (Cães)',
+    subtitle:
+      'Suporte gastrointestinal e desintoxicante para cães. Composto por carvão ativado em gel Carvbio Pet (14g), pasta probiótica FloraFarm Pet (14g), antiemético em gotas Nausetrat (20ml) e suplemento Glicopan Pet (30ml).',
+    category: 'Saúde & Proteção',
+    tag: 'Suporte Gastrointestinal',
+    originalPrice: 137.09,
+    price: 129.99,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1795896783/WhatsApp_Image_2026-11-28_at_4.28.52_PM_3.jpg',
+    imageAlt:
+      'Kit Primeiros Socorros Intoxicação para cães com Carvbio Pet, FloraFarm Pet, Nausetrat e Glicopan Pet',
+  },
+];
+
+export const GROOMING_PACKAGES: GroomingPackage[] = [
+  {
+    id: 'pacote-semanal-pequeno',
+    name: 'Pacote Semanal',
+    sizeLabel: 'Porte pequeno · 4 semanas',
+    price: 210.0,
+    tag: 'Mais Completo',
+    includes: ['4 banhos completos', '2 tosas higiênicas', '1 hidratação nutritiva'],
+    bodyClipInfo:
+      'Tosa de corpo adicional: R$ 40,00 no mês em que for tosar no dia do banho (mediante agendamento prévio).',
+  },
+  {
+    id: 'pacote-quinzenal-pequeno',
+    name: 'Pacote Quinzenal',
+    sizeLabel: 'Porte pequeno · 2 por mês',
+    price: 110.0,
+    tag: 'Prático & Econômico',
+    includes: ['2 banhos completos', '1 tosa higiênica'],
+    bodyClipInfo:
+      'Tosa de corpo adicional: R$ 45,00 no mês em que for tosar no dia do banho (mediante agendamento prévio).',
+  },
+];
+
+export const PACKAGE_POLICIES: PackagePolicyBlock[] = [
+  {
+    id: 'horarios-remarcacoes',
+    title: 'Horários, remarcações e validade',
+    items: [
+      'São disponibilizados horários à segunda e terça-feira, com horário fixo para cada pet.',
+      'Remarcação para outros dias (fora de segunda e terça-feira) tem cobrança adicional.',
+      'Em caso de necessidade de remarcar ou faltar, deve-se avisar com 1 dia útil de antecedência (em horário comercial). O sistema não autoriza remarcações em cima da hora, e o cliente perde o banho ou o desconto do pacote.',
+      'Validade de uso de cada pacote: 30 dias.',
+    ],
+  },
+  {
+    id: 'meses-atipicos',
+    title: 'Meses atípicos, feriados e férias',
+    items: [
+      'Em meses com 5 semanas ou semanas reduzidas por feriados ou férias, os valores são cobrados proporcionalmente.',
+      'Em caso de férias da equipa ou pausa em feriados, o aviso é feito com antecedência e pede-se que os clientes façam o mesmo («assim ninguém perde»).',
+    ],
+  },
+  {
+    id: 'pagamento-cancelamento',
+    title: 'Pagamento e cancelamento',
+    items: [
+      'O pagamento do pacote é sempre antecipado ou, no máximo, no 1.º banho (sujeito a adicional em caso de atraso).',
+      'Em caso de cancelamento após a contratação e pagamento, os banhos já realizados são cobrados como avulsos (sem o desconto do pacote), uma vez que o desconto exige a compra mínima definida.',
+      'Não há troca do dia contratado para o fim de semana após a contratação, pois o desconto aplica-se apenas aos dias indicados.',
+    ],
+  },
+  {
+    id: 'servicos-extras',
+    title: 'Serviços extras',
+    items: [
+      'Serviços como desembolo, personalização de rostinho, hidratação pré ou pós-viagem, remoção de subpelo, tosa de corpo e transporte são cobrados à parte (consultar valores).',
+    ],
+  },
+  {
+    id: 'saude-alergias',
+    title: 'Saúde e alergias',
+    items: [
+      'São utilizados produtos hipoalergénicos que não provocam alergias, mas que também não tratam alergias pré-existentes.',
+      'Em caso de alergias, a responsabilidade é do tutor, devendo consultar um médico veterinário da sua confiança se necessário.',
+    ],
+  },
+];
+
+export const STORY_CHAPTERS: StoryChapter[] = [
+  {
+    id: 'onde-tudo-comecou',
+    number: '01',
+    title: 'Onde tudo começou',
+    text: 'O mercado pet cresceu muito nos últimos anos, mas percebemos que faltava algo essencial: um olhar verdadeiramente especializado para animais que têm dificuldade de adaptação. A PlayFul Pets Brasil nasceu de uma dor real dentro da nossa própria casa. Na época, tínhamos o Snoop, um cãozinho idoso de 12 anos que precisava de cuidados estéticos, mas que, por ser agitado e ficar reativo ao ser manipulado, acabava sendo rejeitado por diversos estabelecimentos logo após o primeiro atendimento.',
+  },
+  {
+    id: 'proposito-e-metodo',
+    number: '02',
+    title: 'Nosso propósito e método',
+    text: 'Olhando para o Snoop, entendemos que esses animais não são "difíceis" — eles apenas precisam de paciência, respeito ao seu tempo e um ambiente seguro. Foi assim que criamos a PlayFul Pets. Sabemos que a perfeição é uma busca diária e estamos em constante evolução, mas temos uma certeza: o segredo para cuidar de um pet especial é a repetição, o costume e a criação de vínculo. Graças aos nossos clientes fiéis, que confiam e apoiam esse processo, provamos todos os dias que o carinho e a constância transformam o medo em confiança.',
+  },
+  {
+    id: 'alem-da-estetica',
+    number: '03',
+    title: 'Além da estética: saúde e excelência',
+    text: 'Com o tempo, nossa preocupação com o bem-estar durante o banho e tosa se expandiu para a saúde integral de cada animalzinho. Montamos nossa loja física seguindo padrões rigorosos de higiene, organização e armazenamento, garantindo que cada item oferecido tenha procedência e qualidade. Para ir ainda mais longe, investimos pesado em conhecimento, realizando diversos cursos na área de nutrição animal para orientar os tutores da melhor forma possível.',
+  },
+  {
+    id: 'futuro-playful',
+    number: '04',
+    title: 'O futuro da PlayFul Pets',
+    text: 'O mercado continua expandindo, e nós crescemos junto com ele sem nunca perder a nossa essência. Para o futuro, nosso compromisso é evoluir cada vez mais, trazendo produtos e serviços de altíssima qualidade com o melhor custo-benefício, para que mais pets — especialmente aqueles que mais precisam de compreensão — tenham uma vida longa, saudável e feliz.',
+  },
+];
+
+export const DIFFERENTIATORS: Differentiator[] = [
+  {
+    id: 'hora-marcada',
+    number: '01',
+    title: 'Atendimento com Hora Marcada (Sem Estresse e Sem Gaiolas Lotadas)',
+    description:
+      'Trabalhamos exclusivamente com horários agendados. Isso garante que o seu pet tenha atenção total, calma e carinho, reduzindo drasticamente o tempo de espera e o nível de estresse, especialmente para animais idosos ou reativos.',
+  },
+  {
+    id: 'adaptacao',
+    number: '02',
+    title: 'Especialistas em Pets com Dificuldade de Adaptação',
+    description:
+      'Temos experiência prática e paciência para lidar com animais agitados, medrosos ou que já foram rejeitados em outros lugares. Usamos a repetição e o respeito ao tempo do animal para construir confiança.',
+  },
+  {
+    id: 'humanizado',
+    number: '03',
+    title: 'Atendimento Humanizado para Pets e Tutores',
+    description:
+      'Aqui, ninguém é apenas um número de ficha. Ouvimos as necessidades da família, explicamos cada etapa do cuidado e tratamos você e seu melhor amigo com empatia, transparência e acolhimento.',
+  },
+  {
+    id: 'nutricao',
+    number: '04',
+    title: 'Domínio Técnico em Saúde e Nutrição',
+    description:
+      'Não somos apenas vendedores; somos estudiosos do bem-estar animal. Com experiência e capacitação contínua em nutrição e saúde pet, oferecemos uma consultoria real para ajudar você a fazer as melhores escolhas para a longevidade do seu cão ou gato.',
+  },
+  {
+    id: 'preco-justo',
+    number: '05',
+    title: 'Qualidade de Ponta com Preço Justo',
+    description:
+      'Selecionamos rigorosamente produtos de altíssima qualidade, armazenados sob padrões rígidos de higiene e organização, mas com preços competitivos que batem de frente com as grandes redes — unindo o melhor dos dois mundos: economia e atendimento de bairro.',
+  },
+];
+
+export const STRATEGIC_IDENTITY = {
+  proposito: {
+    label: 'Propósito · Por que existimos?',
+    text: 'Transformar o cuidado estético e nutricional em uma experiência segura e acolhedora, provando que todo animal merece ser compreendido e bem cuidado, independentemente de suas limitações ou temperamento.',
+  },
+  missao: {
+    label: 'Missão · O que fazemos hoje?',
+    text: 'Oferecer serviços de estética com hora marcada e produtos de altíssima qualidade com preço justo, priorizando a saúde, a adaptação emocional de cada pet e a tranquilidade de seu tutor.',
+  },
+  visao: {
+    label: 'Visão · Onde queremos chegar?',
+    text: 'Ser a principal referência local em atendimento humanizado para pets especiais/reativos e consultoria de saúde e nutrição animal, crescendo sem nunca perder o cuidado artesanal de bairro.',
+  },
+  valores: [
+    {
+      title: 'Paciência e Respeito',
+      description: 'O tempo do animal vem sempre antes da pressa do relógio.',
+    },
+    {
+      title: 'Constância',
+      description: 'Acreditamos na repetição e no vínculo para gerar segurança.',
+    },
+    {
+      title: 'Excelência Técnica',
+      description: 'Estudo contínuo em nutrição, saúde e bem-estar animal.',
+    },
+    {
+      title: 'Higiene e Organização',
+      description: 'Cuidado rigoroso com o ambiente e o armazenamento dos produtos.',
+    },
+    {
+      title: 'Transparência e Empatia',
+      description: 'Acolhimento verdadeiro tanto para o pet quanto para o tutor.',
+    },
+  ] as BrandValue[],
+};
+
+export const PET_SERVICES: PetService[] = [
+  {
+    id: 'banho-tosa-hora-marcada',
+    number: '01',
+    title: 'Banho & Tosa com Hora Marcada',
+    summary:
+      'Atendimento individualizado, sem espera prolongada e sem gaiolas lotadas. Higienização completa, corte de unhas, limpeza de ouvidos e tosa higiênica ou na máquina/tesoura com carinho e respeito ao ritmo do seu pet.',
+    highlights: ['Horário exclusivo', 'Sem gaiolas lotadas', 'Secagem calma e acolhedora'],
+  },
+  {
+    id: 'estetica-pets-especiais',
+    number: '02',
+    title: 'Estética Adaptada para Pets Idosos e Reativos',
+    summary:
+      'Metodologia inspirada no legado do Snoop: manejos gentis, pausas respeitosas e construção gradual de vínculo pela repetição para cães medrosos, agitados ou com dificuldade de adaptação.',
+    highlights: ['Paciência sem pressa', 'Criação de vínculo', 'Ambiente seguro e tranquilo'],
+  },
+  {
+    id: 'banhos-terapeuticos',
+    number: '03',
+    title: 'Banhos Terapêuticos & Hidratação Dermatológica',
+    summary:
+      'Tratamentos específicos para peles sensíveis, alergias e recuperação dermatológica com ativos selecionados, água aquecida controlada e acompanhamento atencioso.',
+    highlights: ['Produtos dermatológicos', 'Alívio de sensibilidade', 'Cuidado integral da pelagem'],
+  },
+];
+
+export const GOOGLE_REVIEWS: GoogleReview[] = [
+  {
+    id: 'rev-mariana',
+    author: 'Mariana S.',
+    petInfo: 'Tutora de Shih-tzu · Curitiba',
+    rating: 5,
+    text: 'Atendimento impecável! Levei meu Shih-tzu para o banho terapêutico e ele voltou super cheiroso, calmo e bem cuidado. A loja também tem ótimos preços nas rações Premier.',
+    dateLabel: 'Avaliação verificada no Google',
+  },
+  {
+    id: 'rev-carlos',
+    author: 'Carlos Eduardo R.',
+    petInfo: 'Cliente Estética & Farmácia',
+    rating: 5,
+    text: 'O atendimento com hora marcada faz toda a diferença aqui na Francisco Derosso. Tudo muito limpo, organizado e a equipe ajuda com qualquer dúvida sobre nutrição, medicamentos e antipulgas.',
+    dateLabel: 'Avaliação verificada no Google',
+  },
+  {
+    id: 'rev-fernanda',
+    author: 'Fernanda L.',
+    petInfo: 'Compras recorrentes pelo WhatsApp',
+    rating: 5,
+    text: 'Compro sempre os kits de proteção e os brinquedos lá. Entrega super rápida pelo WhatsApp e dá para ver a paciência e o carinho que eles têm pelos animais.',
+    dateLabel: 'Avaliação verificada no Google',
+  },
+];
+
+export const INSTAGRAM_REELS: InstagramReel[] = [
+  {
+    id: 'reel-1',
+    title: 'Bastidores do Banho & Tosa sem estresse',
+    topic: 'Estética Animal',
+    duration: '0:42',
+    image: '/src/assets/images/reel_grooming_shihtzu_1795546563668.jpg',
+    imageAlt: 'Shih-tzu recém-tosado com bandana amarela na bancada da PlayFul Pets Brasil',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+  {
+    id: 'reel-2',
+    title: 'Consultoria de nutrição e saúde preventiva',
+    topic: 'Saúde & Nutrição',
+    duration: '0:58',
+    image: '/src/assets/images/reel_vet_care_tip_1795546564431.jpg',
+    imageAlt: 'Especialista orientando cuidados preventivos com um beagle na farmácia pet',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+  {
+    id: 'reel-3',
+    title: 'Cuidado sem pressa para pets especiais e idosos',
+    topic: 'Legado do Snoop',
+    duration: '0:35',
+    image: '/src/assets/images/service_lava_pet_1795546563695.jpg',
+    imageAlt: 'Espaço de banho higiênico equipado e acolhedor na PlayFul Pets Brasil',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+  {
+    id: 'reel-4',
+    title: 'Clientes da semana & Kits de Proteção em Dia',
+    topic: 'Comunidade Pet',
+    duration: '0:49',
+    image: '/src/assets/images/hero_playful_pets_1795546561734.jpg',
+    imageAlt: 'Golden Retriever e Shih-tzu felizes na loja PlayFul Pets Brasil em Curitiba',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+];
+
+export const FAQS: FaqItem[] = [
+  {
+    id: 'faq-estetica',
+    question: 'Como funciona a Estética Animal com hora marcada?',
+    answer:
+      'Trabalhamos exclusivamente com horários agendados, sem gaiolas lotadas e sem pressa. Cada pet recebe atenção individualizada, água aquecida, produtos hipoalergênicos e manejo gentil para que o banho e a tosa sejam momentos tranquilos.',
+  },
+  {
+    id: 'faq-reativos',
+    question: 'Vocês atendem cães idosos, medrosos ou com dificuldade de adaptação?',
+    answer:
+      'Sim! Essa é a nossa maior especialidade desde a história do Snoop. Respeitamos o tempo do animal, usamos técnicas de adaptação gradual pela repetição e criamos vínculo para transformar o receio em confiança.',
+  },
+  {
+    id: 'faq-delivery',
+    question: 'Vocês fazem entrega (delivery) de rações e medicamentos em Curitiba?',
+    answer:
+      'Sim! Você pode escolher os produtos aqui mesmo pelo site ou pedir pelo WhatsApp (41) 99712-7832, com orientação técnica nutricional da nossa equipe e entrega rápida para a sua região.',
+  },
+  {
+    id: 'faq-marcas',
+    question: 'Quais marcas de ração e medicamentos vocês trabalham?',
+    answer:
+      'Trabalhamos com linhas super premium e clínicas (como Premier e Special Dog), além de farmácia completa com antipulgas (Simparic), suplementos e kits de primeiros socorros armazenados sob rigoroso padrão de higiene.',
+  },
+  {
+    id: 'faq-local',
+    question: 'Onde fica o PlayFul Pets Brasil e como agendar um horário?',
+    answer:
+      'Estamos localizados na Rua Francisco Derosso, 5811 – Curitiba, PR. Entre em contato pelo WhatsApp (41) 99712-7832 para reservar o horário ideal para o seu melhor amigo ou confirmar horários de sábados e feriados.',
+  },
+];
+
+export const SOCIAL_NOTIFICATIONS: SocialNotification[] = [
+  {
+    id: 'notif-1',
+    type: 'purchase',
+    message:
+      'Lucas M. (Curitiba) acabou de garantir o Kit Proteção em Dia (Simparic + Therax Plus)!',
+    timeLabel: 'Agora mesmo',
+  },
+  {
+    id: 'notif-2',
+    type: 'review',
+    message:
+      "Juliana P. avaliou o PlayFul Pets Brasil com 5 estrelas no Google: 'Cuidado sem pressa e melhor banho da região!'",
+    timeLabel: 'Há 2 minutos',
+  },
+  {
+    id: 'notif-3',
+    type: 'whatsapp',
+    message:
+      'Rafael T. chamou no WhatsApp agora para agendar Pacote Semanal de Banho & Tosa.',
+    timeLabel: 'Há 4 minutos',
+  },
+  {
+    id: 'notif-4',
+    type: 'purchase',
+    message:
+      'Beatriz A. comprou Combo Alimentação Completa Premier na loja online.',
+    timeLabel: 'Há 6 minutos',
+  },
+];
