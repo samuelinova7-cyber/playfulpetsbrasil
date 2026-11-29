@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQS } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQS[0].id);
@@ -16,12 +17,13 @@ export function FaqSection() {
       id="faq"
       className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-[#F4F4F6] to-[#EAECEF] border-b border-slate-200"
     >
+      <FloatingParticles color="black" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-12 left-1/4 w-96 h-96 rounded-full bg-[#FACC15]/16 blur-3xl"
       />
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <p className="text-xs sm:text-sm font-semibold text-[#B45309] tracking-wide">
             Tire suas dúvidas

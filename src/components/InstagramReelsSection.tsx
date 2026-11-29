@@ -1,23 +1,33 @@
 import { useState } from 'react';
-import { ExternalLink, Instagram, PawPrint, Play } from 'lucide-react';
+import { ExternalLink, Instagram, PawPrint, Volume2, VolumeX } from 'lucide-react';
 import { BRAND_INFO, INSTAGRAM_REELS, MEDIA_ASSETS } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 export function InstagramReelsSection() {
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [failedVideos, setFailedVideos] = useState<Record<string, boolean>>({});
+  const [unmutedId, setUnmutedId] = useState<string | null>(null);
   const [bannerError, setBannerError] = useState(false);
+
+  const toggleMute = (id: string) => {
+    arcadeAudio.playMenuPop();
+    setUnmutedId((curr) => (curr === id ? null : id));
+  };
 
   return (
     <section
       id="instagram"
       className="relative overflow-hidden py-16 sm:py-20 bg-[#0B0B0E] text-white border-b border-white/10"
     >
+      {/* White floating particles on black background */}
+      <FloatingParticles color="white" />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-24 left-12 w-96 h-96 rounded-full bg-[#FACC15]/12 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Glowing Showcase Image directly above Instagram Section */}
         {!bannerError && (
           <div className="mb-12 rounded-2xl overflow-hidden border border-[#FACC15]/50 glow-gold bg-[#141419]">
@@ -84,60 +94,88 @@ export function InstagramReelsSection() {
           </a>
         </div>
 
-        {/* Horizontal 9:16 Vertical Reels Carousel / Grid */}
-        <div className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+        {/* 3 Real Vertical 9:16 Instagram Reels Videos */}
+        <div className="mt-10 flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0">
           {INSTAGRAM_REELS.map((reel) => {
-            const imgFailed = failedImages[reel.id];
+            const videoFailed = failedVideos[reel.id];
+            const isMuted = unmutedId !== reel.id;
+
             return (
-              <a
+              <div
                 key={reel.id}
-                href={reel.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={() => arcadeAudio.playHoverBlip()}
-                onClick={() => arcadeAudio.playMenuPop()}
-                className="group relative flex-none w-[240px] sm:w-[260px] lg:w-auto aspect-[9/16] rounded-2xl overflow-hidden border border-[#FACC15]/25 bg-[#141419] snap-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+                className="group relative flex-none w-[260px] sm:w-[290px] lg:w-auto aspect-[9/16] rounded-2xl overflow-hidden border border-[#FACC15]/35 bg-[#141419] glow-gold snap-start"
               >
-                {!imgFailed ? (
-                  <img
-                    src={reel.image}
-                    alt={reel.imageAlt}
-                    referrerPolicy="no-referrer"
+                {!videoFailed ? (
+                  <video
+                    src={reel.videoUrl}
+                    poster={reel.posterImage}
+                    autoPlay
+                    muted={isMuted}
+                    loop
+                    playsInline
+                    aria-label={reel.imageAlt}
                     onError={() =>
-                      setFailedImages((prev) => ({ ...prev, [reel.id]: true }))
+                      setFailedVideos((prev) => ({ ...prev, [reel.id]: true }))
                     }
-                    className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#1F1F27] to-[#0B0B0E]">
-                    <Instagram className="w-10 h-10 text-[#FACC15] mb-3" aria-hidden="true" />
-                    <p className="font-display text-base font-bold text-white">{reel.topic}</p>
-                  </div>
+                  <img
+                    src={reel.posterImage}
+                    alt={reel.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-center"
+                  />
                 )}
 
-                {/* Contrast Scrim */}
+                {/* Bottom Contrast Scrim */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0B0B0E]/95 via-[#0B0B0E]/25 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0B0B0E]/95 via-[#0B0B0E]/55 to-transparent"
                 />
 
-                {/* Center Animated Play Button */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-14 h-14 rounded-full btn-glow-yellow flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
-                    <Play className="w-6 h-6 fill-[#0B0B0E] ml-0.5" aria-hidden="true" />
-                  </span>
-                </div>
+                {/* Top-Right Audio Toggle */}
+                <button
+                  type="button"
+                  onClick={() => toggleMute(reel.id)}
+                  onMouseEnter={() => arcadeAudio.playHoverBlip()}
+                  aria-label={isMuted ? `Ativar som do vídeo ${reel.title}` : `Silenciar vídeo ${reel.title}`}
+                  className="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-full btn-glow-outline text-xs cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+                >
+                  {isMuted ? (
+                    <>
+                      <VolumeX className="w-3.5 h-3.5 text-[#FACC15]" aria-hidden="true" />
+                      <span>Som</span>
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="w-3.5 h-3.5 text-[#FACC15]" aria-hidden="true" />
+                      <span>Ativo</span>
+                    </>
+                  )}
+                </button>
 
-                {/* Bottom Unboxed Metadata & Title */}
-                <div className="absolute inset-x-0 bottom-0 p-4">
+                {/* Bottom Metadata, Title & Direct Instagram Link */}
+                <div className="absolute inset-x-0 bottom-0 z-20 p-4 sm:p-5">
                   <p className="text-xs font-medium text-[#FACC15]">
                     {reel.topic} · {reel.duration}
                   </p>
                   <p className="mt-1 font-display text-sm sm:text-base font-bold text-white leading-snug">
                     {reel.title}
                   </p>
+                  <a
+                    href={reel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onMouseEnter={() => arcadeAudio.playHoverBlip()}
+                    onClick={() => arcadeAudio.playMenuPop()}
+                    className="mt-3 inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-lg btn-glow-yellow text-xs whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Ver no Instagram</span>
+                  </a>
                 </div>
-              </a>
+              </div>
             );
           })}
         </div>

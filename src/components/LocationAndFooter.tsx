@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Instagram, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { BRAND_INFO, buildWhatsAppUrl, MEDIA_ASSETS } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 export function LocationAndFooter() {
   const [locationImgError, setLocationImgError] = useState(false);
@@ -18,12 +19,13 @@ export function LocationAndFooter() {
         id="localizacao"
         className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-white via-[#F9F9FB] to-white border-b border-slate-200"
       >
+        <FloatingParticles color="black" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-10 right-10 w-80 h-80 rounded-full bg-[#FACC15]/15 blur-3xl"
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Glowing Location Image with Glossy Floor Reflection */}
           {!locationImgError && (
             <div className="mb-12 bg-[#0B0B0E] rounded-2xl p-6 sm:p-10 border border-[#FACC15]/30 glow-gold overflow-hidden">
@@ -176,8 +178,9 @@ export function LocationAndFooter() {
       </section>
 
       {/* Quiet & Complete Brand Footer with Glowing Logo */}
-      <footer className="bg-[#0B0B0E] text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer className="relative overflow-hidden bg-[#0B0B0E] text-white py-12">
+        <FloatingParticles color="white" density="compact" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
             <div className="md:col-span-5">
               <div className="flex items-center gap-3.5">

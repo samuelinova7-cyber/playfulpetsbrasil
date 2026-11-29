@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, Calendar, MapPin, PawPrint } from 'lucide-react';
 import { BRAND_INFO, buildWhatsAppUrl, MEDIA_ASSETS } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 const HERO_PILLARS = [
   {
@@ -31,12 +32,14 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#0B0B0E] text-white border-b border-white/10">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-[#FACC15]/12 blur-3xl"
-      />
+      <div className="relative">
+        <FloatingParticles color="white" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-[#FACC15]/12 blur-3xl"
+        />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Left Copy Column */}
           <div className="lg:col-span-6 flex flex-col justify-center">
@@ -117,11 +120,13 @@ export function HeroSection() {
             </div>
           </div>
         </div>
+        </div>
       </div>
 
       {/* 4-column Frosted Glass Value Strip */}
-      <div className="bg-gradient-to-r from-[#F9F9FB] via-white to-[#F9F9FB] text-[#111115] border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#F9F9FB] via-white to-[#F9F9FB] text-[#111115] border-t border-slate-200">
+        <FloatingParticles color="black" density="compact" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {HERO_PILLARS.map((item) => (
               <div key={item.title} className="glass-light rounded-xl px-4 py-3.5">

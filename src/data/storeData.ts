@@ -73,7 +73,8 @@ export interface InstagramReel {
   title: string;
   topic: string;
   duration: string;
-  image: string;
+  videoUrl: string;
+  posterImage: string;
   imageAlt: string;
   url: string;
 }
@@ -492,36 +493,33 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     id: 'reel-1',
     title: 'Bastidores do Banho & Tosa sem estresse',
     topic: 'Estética Animal',
-    duration: '0:42',
-    image: '/src/assets/images/reel_grooming_shihtzu_1795546563668.jpg',
-    imageAlt: 'Shih-tzu recém-tosado com bandana amarela na bancada da PlayFul Pets Brasil',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1795993730/SnapInsta.to_AQO1r7JANV1Q4QgzqCoxOYDFdO_itHaTcTPPEESYd62a7QblmU1KElVfzC_iLazmpsJsd0PTnktkr1rfzwyfjo6eNoCQEoDC_xrzQWU.mp4',
+    posterImage: '/src/assets/images/reel_grooming_shihtzu_1795546563668.jpg',
+    imageAlt: 'Reel PlayFul Pets Brasil mostrando bastidores da estética animal sem estresse',
     url: 'https://instagram.com/playfulpetsbrasil',
   },
   {
     id: 'reel-2',
-    title: 'Consultoria de nutrição e saúde preventiva',
-    topic: 'Saúde & Nutrição',
-    duration: '0:58',
-    image: '/src/assets/images/reel_vet_care_tip_1795546564431.jpg',
-    imageAlt: 'Especialista orientando cuidados preventivos com um beagle na farmácia pet',
+    title: 'Cuidado sem pressa, carinho e adaptação',
+    topic: 'Rotina PlayFul Pets',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1795993720/SnapInsta.to_AQOcfCUyagpqaI0EN5O-LBVwcrwADHQELr840DfjYNFtWj9uAgGAsKg-k2acKqk34SyRqeWCXPw0GnzPdbl2M-wYeaKrr8u9qdiZvlY.mp4',
+    posterImage: '/src/assets/images/reel_vet_care_tip_1795546564431.jpg',
+    imageAlt: 'Reel PlayFul Pets Brasil mostrando cuidado individualizado e adaptação',
     url: 'https://instagram.com/playfulpetsbrasil',
   },
   {
     id: 'reel-3',
-    title: 'Cuidado sem pressa para pets especiais e idosos',
-    topic: 'Legado do Snoop',
-    duration: '0:35',
-    image: '/src/assets/images/service_lava_pet_1795546563695.jpg',
-    imageAlt: 'Espaço de banho higiênico equipado e acolhedor na PlayFul Pets Brasil',
-    url: 'https://instagram.com/playfulpetsbrasil',
-  },
-  {
-    id: 'reel-4',
-    title: 'Clientes da semana & Kits de Proteção em Dia',
-    topic: 'Comunidade Pet',
-    duration: '0:49',
-    image: '/src/assets/images/hero_playful_pets_1795546561734.jpg',
-    imageAlt: 'Golden Retriever e Shih-tzu felizes na loja PlayFul Pets Brasil em Curitiba',
+    title: 'Saúde, nutrição e clientes da semana',
+    topic: '@playfulpetsbrasil',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1795993713/SnapInsta.to_AQPGb0yVI9uG5iVuZ2FcRSNenGRCU3_sjDLRK1wHmo7r6BmfNDKaQ-I4m6Vrho_tfrs0YELPoisD25ZU_O9uwYLbwhn2fEVDjZuXLog.mp4',
+    posterImage: '/src/assets/images/service_lava_pet_1795546563695.jpg',
+    imageAlt: 'Reel PlayFul Pets Brasil com dicas de saúde, nutrição e pets atendidos',
     url: 'https://instagram.com/playfulpetsbrasil',
   },
 ];

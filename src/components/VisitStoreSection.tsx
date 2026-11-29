@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { BRAND_INFO, buildWhatsAppUrl, STORE_GALLERY_PHOTOS } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 export function VisitStoreSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -52,6 +53,7 @@ export function VisitStoreSection() {
       id="visite-nossa-loja"
       className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-white via-[#F6F6F9] to-white border-b border-slate-200"
     >
+      <FloatingParticles color="black" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-10 left-10 w-80 h-80 rounded-full bg-[#FACC15]/18 blur-3xl"
@@ -61,7 +63,7 @@ export function VisitStoreSection() {
         className="pointer-events-none absolute bottom-10 right-10 w-80 h-80 rounded-full bg-[#FACC15]/15 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
           <p className="text-xs sm:text-sm font-semibold text-[#B45309] tracking-wide">
             Tour pelo Espaço Físico

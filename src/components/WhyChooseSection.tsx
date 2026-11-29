@@ -1,4 +1,5 @@
 import { DIFFERENTIATORS, STRATEGIC_IDENTITY } from '../data/storeData';
+import { FloatingParticles } from './FloatingParticles';
 
 export function WhyChooseSection() {
   return (
@@ -6,6 +7,7 @@ export function WhyChooseSection() {
       id="diferenciais"
       className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-[#F4F4F6] to-[#EAECEF] border-b border-slate-200"
     >
+      <FloatingParticles color="black" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-16 -left-24 w-96 h-96 rounded-full bg-[#FACC15]/18 blur-3xl"
@@ -15,7 +17,7 @@ export function WhyChooseSection() {
         className="pointer-events-none absolute bottom-16 -right-24 w-96 h-96 rounded-full bg-[#FACC15]/18 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Part 1: Por que escolher a PlayFul Pets Brasil? */}
         <div className="max-w-3xl">
           <p className="text-xs sm:text-sm font-semibold text-[#B45309] tracking-wide">

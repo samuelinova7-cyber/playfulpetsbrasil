@@ -9,6 +9,7 @@ import {
   PET_SERVICES,
 } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 type PetSize = 'Pequeno' | 'Médio' | 'Grande';
 
@@ -37,6 +38,7 @@ export function EsteticaAnimalSection() {
       id="estetica-animal"
       className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-white via-[#F9F9FB] to-[#F3F4F6] border-b border-slate-200"
     >
+      <FloatingParticles color="black" />
       {/* Subtle Ambient Light Orbs for Transparent Glass Refraction */}
       <div
         aria-hidden="true"
@@ -47,7 +49,7 @@ export function EsteticaAnimalSection() {
         className="pointer-events-none absolute bottom-12 -left-24 w-80 h-80 rounded-full bg-[#FACC15]/15 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs sm:text-sm font-semibold text-[#B45309] tracking-wide">
             Estética Animal · Banho &amp; Tosa com Hora Marcada

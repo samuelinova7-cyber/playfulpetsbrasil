@@ -1,6 +1,7 @@
 import { ExternalLink, Star } from 'lucide-react';
 import { BRAND_INFO, GOOGLE_REVIEWS } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 export function ReviewsSection() {
   return (
@@ -8,12 +9,13 @@ export function ReviewsSection() {
       id="avaliacoes"
       className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-white via-[#F9F9FB] to-white border-b border-slate-200"
     >
+      <FloatingParticles color="black" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-10 right-20 w-80 h-80 rounded-full bg-[#FACC15]/15 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with 4.9 / 5.0 Score & Google CTA */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-8 border-b border-slate-200">
           <div>

@@ -9,6 +9,7 @@ import {
   type ProductCategory,
 } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
+import { FloatingParticles } from './FloatingParticles';
 
 interface ProductShowcaseProps {
   onAddToCart: (product: Product) => void;
@@ -44,6 +45,7 @@ export function ProductShowcase({ onAddToCart }: ProductShowcaseProps) {
       id="produtos"
       className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-white via-[#F7F7FA] to-white border-b border-slate-200"
     >
+      <FloatingParticles color="black" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-40 -left-24 w-96 h-96 rounded-full bg-[#FACC15]/15 blur-3xl"
@@ -53,7 +55,7 @@ export function ProductShowcase({ onAddToCart }: ProductShowcaseProps) {
         className="pointer-events-none absolute bottom-20 -right-24 w-96 h-96 rounded-full bg-[#FACC15]/15 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Video Showcase Banner above Products */}
         <div className="mb-12 rounded-2xl overflow-hidden bg-[#0B0B0E] border border-[#FACC15]/35 glow-gold">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">

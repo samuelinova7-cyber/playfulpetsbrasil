@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { HeartHandshake } from 'lucide-react';
 import { MEDIA_ASSETS, STORY_CHAPTERS } from '../data/storeData';
+import { FloatingParticles } from './FloatingParticles';
 
 export function OurStorySection() {
   const [videoError, setVideoError] = useState(false);
@@ -10,6 +11,7 @@ export function OurStorySection() {
       id="nossa-historia"
       className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-[#F4F4F6] to-[#EBECEF] border-b border-slate-200"
     >
+      <FloatingParticles color="black" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-20 right-10 w-80 h-80 rounded-full bg-[#FACC15]/20 blur-3xl"
@@ -19,7 +21,7 @@ export function OurStorySection() {
         className="pointer-events-none absolute bottom-10 left-10 w-80 h-80 rounded-full bg-[#FACC15]/15 blur-3xl"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Video Showcase directly above Nossa História */}
         <div className="rounded-2xl overflow-hidden bg-[#0B0B0E] border border-[#FACC15]/40 glow-gold">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">

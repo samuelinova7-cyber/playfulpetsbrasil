@@ -110,6 +110,34 @@
   transform: translateY(-2px);
 }
 
+@keyframes floatParticleDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--p-opacity, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--p-drift-x, 18px), -45px, 0) scale(1.05);
+    opacity: var(--p-opacity, 0.45);
+  }
+  82% {
+    opacity: var(--p-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--p-drift-x, 18px) * -0.6), -95px, 0) scale(0.85);
+    opacity: 0;
+  }
+}
+
+.particle-float {
+  animation-name: floatParticleDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
