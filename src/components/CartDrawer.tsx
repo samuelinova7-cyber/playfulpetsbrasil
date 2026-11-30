@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import {
   CheckCircle2,
+  ExternalLink,
   MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
+  Ticket,
   Trash2,
   X,
 } from 'lucide-react';
-import { buildWhatsAppUrl, formatBRL, type Product } from '../data/storeData';
+import { BRAND_INFO, buildWhatsAppUrl, formatBRL, type Product } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
 
 export interface CartItem {
@@ -23,6 +25,8 @@ interface CartDrawerProps {
   onUpdateQuantity: (productId: string, delta: number) => void;
   onRemoveItem: (productId: string) => void;
   onClearCart: () => void;
+  couponApplied: boolean;
+  onToggleCoupon: () => void;
 }
 
 export function CartDrawer({
@@ -32,6 +36,8 @@ export function CartDrawer({
   onUpdateQuantity,
   onRemoveItem,
   onClearCart,
+  couponApplied,
+  onToggleCoupon,
 }: CartDrawerProps) {
   const [deliveryMode, setDeliveryMode] = useState<'entrega' | 'retirada'>('entrega');
   const [customerName, setCustomerName] = useState('');
@@ -44,6 +50,8 @@ export function CartDrawer({
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
+  const discountAmount = couponApplied ? subtotal * 0.05 : 0;
+  const finalTotal = Math.max(0, subtotal - discountAmount);
 
   const buildOrderMessage = () => {
     const lines = [
@@ -56,13 +64,19 @@ export function CartDrawer({
           )})`
       ),
       '',
-      `Total estimado: ${formatBRL(subtotal)}`,
+      `Subtotal: ${formatBRL(subtotal)}`,
+    ];
+    if (couponApplied) {
+      lines.push(`Cupom Avaliação 5 Estrelas (PLAYFUL5 - 5% OFF): -${formatBRL(discountAmount)}`);
+    }
+    lines.push(
+      `Total estimado: ${formatBRL(finalTotal)}`,
       `Recebimento: ${
         deliveryMode === 'entrega'
           ? `Entrega em Curitiba${neighborhood ? ` — Bairro: ${neighborhood}` : ''}`
           : 'Retirada na loja (Rua Francisco Derosso, 5811)'
-      }`,
-    ];
+      }`
+    );
     if (customerName.trim()) {
       lines.push(`Nome: ${customerName.trim()}`);
     }
@@ -76,7 +90,7 @@ export function CartDrawer({
     window.open(url, '_blank', 'noopener,noreferrer');
     setOrderSentSummary(
       `Resumo enviado (${items.reduce((acc, i) => acc + i.quantity, 0)} itens · ${formatBRL(
-        subtotal
+        finalTotal
       )}). Nossa equipe responderá no WhatsApp.`
     );
   };
@@ -262,6 +276,43 @@ export function CartDrawer({
                     />
                   )}
                 </div>
+
+                {/* Review Coupon Block */}
+                <div className="rounded-xl border border-[#FACC15]/70 bg-[#FACC15]/15 p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B0B0E]">
+                      <Ticket className="w-4 h-4 text-[#B45309]" aria-hidden="true" />
+                      <span>Cupom Avaliação 5 Estrelas (5% OFF)</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        arcadeAudio.playCoinCollect();
+                        onToggleCoupon();
+                      }}
+                      className={`px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer transition-colors ${
+                        couponApplied
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-[#0B0B0E] text-[#FACC15] hover:bg-black/85'
+                      }`}
+                    >
+                      {couponApplied ? 'PLAYFUL5 Ativo' : 'Ativar Cupom'}
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-[#3F4350] leading-snug">
+                    Avalie com 5 estrelas, comentário detalhado e foto do serviço no Google para
+                    validar seu desconto.{' '}
+                    <a
+                      href={BRAND_INFO.googleReviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 font-bold text-[#0B0B0E] underline"
+                    >
+                      <span>Avaliar agora</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </p>
+                </div>
               </div>
             </>
           )}
@@ -270,10 +321,16 @@ export function CartDrawer({
         {/* Drawer Footer */}
         {items.length > 0 && (
           <div className="border-t border-slate-200 bg-[#F7F7F8] px-6 py-5 space-y-3">
+            {couponApplied && (
+              <div className="flex items-center justify-between text-xs font-semibold text-emerald-700">
+                <span>Desconto Cupom PLAYFUL5 (5%)</span>
+                <span className="tabular-nums">-{formatBRL(discountAmount)}</span>
+              </div>
+            )}
             <div className="flex items-center justify-between text-base">
-              <span className="font-medium text-[#4A4E5A]">Subtotal</span>
+              <span className="font-medium text-[#4A4E5A]">Total</span>
               <span className="font-display text-2xl font-extrabold text-[#0B0B0E] tabular-nums">
-                {formatBRL(subtotal)}
+                {formatBRL(finalTotal)}
               </span>
             </div>
 

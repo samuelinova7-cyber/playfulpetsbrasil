@@ -94,8 +94,8 @@ export function InstagramReelsSection() {
           </a>
         </div>
 
-        {/* 5 Real Vertical 9:16 Instagram Reels Videos */}
-        <div className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory xl:grid xl:grid-cols-5 xl:overflow-visible xl:pb-0">
+        {/* 8 Real Vertical 9:16 Instagram Reels Videos */}
+        <div className="mt-10 flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory xl:grid xl:grid-cols-4 xl:overflow-visible xl:pb-0">
           {INSTAGRAM_REELS.map((reel) => {
             const videoFailed = failedVideos[reel.id];
             const isMuted = unmutedId !== reel.id;

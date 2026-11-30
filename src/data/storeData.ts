@@ -105,6 +105,8 @@ export const MEDIA_ASSETS = {
     'https://res.cloudinary.com/ojr5viii/video/upload/v1795825641/Pet_movements_interacting_profes__c6736dfa.mp4',
   plansVideoUrl:
     'https://res.cloudinary.com/oxqe07mg/video/upload/v1795896786/WhatsApp_Video_2026-11-28_at_4.24.46_PM.mp4',
+  couponVideoUrl:
+    'https://res.cloudinary.com/oxqe07mg/video/upload/v1796053662/Anime_image_resizing_and_animation_011c626d.mp4',
   instagramBannerImageUrl:
     'https://res.cloudinary.com/ojr5viii/image/upload/v1795825390/WhatsApp_Image_2026-11-27_at_7.52.38_PM.jpg',
   locationImageUrl:
@@ -135,8 +137,7 @@ export const BRAND_INFO = {
   neighborhood: 'Xaxim / Boqueirão, Curitiba – PR',
   whatsappDisplay: '(41) 99712-7832',
   whatsappNumber: '5541997127832',
-  googleReviewUrl:
-    'https://www.google.com/search?q=PlayFul+Pets+Brasil+Rua+Francisco+Derosso+5811+Curitiba',
+  googleReviewUrl: 'https://g.page/r/Cb7vDIvmLMa-EAE/review',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Derosso+5811+Curitiba+PR',
   wazeUrl:
@@ -286,6 +287,42 @@ export const GROOMING_PACKAGES: GroomingPackage[] = [
       'Tosa de corpo adicional: R$ 45,00 no mês em que for tosar no dia do banho (mediante agendamento prévio).',
   },
 ];
+
+export const SMALL_DOG_GROOMING = {
+  title: 'Banho & Tosa para Porte Pequeno até 10kg',
+  subtitle: 'Valores avulsos e cuidados essenciais para garantir conforto, estética e saúde',
+  options: [
+    {
+      id: 'tosa-raspada',
+      name: 'Raspada',
+      description: 'Banho completo + tosa raspada na máquina com acabamento delicado.',
+      price: 95.0,
+    },
+    {
+      id: 'tosa-mista',
+      name: 'Mista (até 1 dedo de pelo)',
+      description: 'Banho completo + tosa mista preservando até 1 dedo de comprimento da pelagem.',
+      price: 100.0,
+    },
+    {
+      id: 'tosa-tesoura',
+      name: 'Tesoura',
+      description: 'Banho completo + modelagem artesanal feita integralmente na tesoura.',
+      price: 125.0,
+    },
+  ],
+  waitFee: 'Taxa de espera: R$ 10,00 a cada 30 min após o tempo combinado.',
+  importantNotes: [
+    'Para tosa mista ou tesoura, o pelinho não pode estar embolado ou enosado.',
+    'Não atendemos animais com infestação de pulgas ou carrapatos.',
+  ],
+  minimumAges: [
+    'Tesoura: bebês a partir de 8 meses.',
+    'Mista ou raspada: bebês a partir de 12 meses.',
+  ],
+  careMessage:
+    'Todas essas precauções são pensadas com muito carinho para garantir não só a estética, mas principalmente o bem-estar e a saúde do seu bebê. Para nós, cuidar da saúde é tão importante quanto deixar seu pet lindo e feliz!',
+};
 
 export const PACKAGE_POLICIES: PackagePolicyBlock[] = [
   {
@@ -542,6 +579,39 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
       'https://res.cloudinary.com/oxqe07mg/video/upload/v1795993713/SnapInsta.to_AQOr3bXBh-F3iJ3nNoP_fEQ0Ip6q8N_w8lGeOwKC3SApB1iF-Gir1rZvI7yzWmNBqY3q49iTNmBoJk_0rrBh9URtUijFoPDUTHJMPIE.mp4',
     posterImage: '/src/assets/images/reel_grooming_shihtzu_1795546563668.jpg',
     imageAlt: 'Reel PlayFul Pets Brasil mostrando carinho e bem-estar dos pets',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+  {
+    id: 'reel-6',
+    title: 'Movimento leve e conforto no cuidado diário',
+    topic: 'Estética & Bem-Estar',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1796053662/Animate_image_with_smooth_movement_7b4ead6d.mp4',
+    posterImage: '/src/assets/images/reel_vet_care_tip_1795546564431.jpg',
+    imageAlt: 'Vídeo PlayFul Pets Brasil mostrando conforto e carinho na rotina pet',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+  {
+    id: 'reel-7',
+    title: 'Energia alegre e estilo PlayFul Pets',
+    topic: 'Criatividade Pet',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1796053662/Convert_image_to_anime_format_5ed825ed.mp4',
+    posterImage: '/src/assets/images/service_lava_pet_1795546563695.jpg',
+    imageAlt: 'Vídeo criativo PlayFul Pets Brasil no Instagram',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+  {
+    id: 'reel-8',
+    title: 'Cuidado profissional e atenção aos detalhes',
+    topic: 'PlayFul Pets Brasil',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1796053662/Animate_image_with_professional___35809278.mp4',
+    posterImage: '/src/assets/images/hero_playful_pets_1795546561734.jpg',
+    imageAlt: 'Vídeo de atendimento profissional PlayFul Pets Brasil no Instagram',
     url: 'https://instagram.com/playfulpetsbrasil',
   },
 ];

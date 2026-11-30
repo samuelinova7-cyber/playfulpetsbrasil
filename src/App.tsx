@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { CouponSection } from './components/CouponSection';
 import { ProductShowcase } from './components/ProductShowcase';
 import { OurStorySection } from './components/OurStorySection';
 import { EsteticaAnimalSection } from './components/EsteticaAnimalSection';
@@ -20,6 +21,7 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(arcadeAudio.isEnabled());
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [couponApplied, setCouponApplied] = useState(false);
 
   const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -75,6 +77,10 @@ export default function App() {
       <main className="flex-1">
         <HeroSection />
         <InstagramReelsSection />
+        <CouponSection
+          couponApplied={couponApplied}
+          onApplyCoupon={() => setCouponApplied(true)}
+        />
         <ProductShowcase onAddToCart={handleAddToCart} />
         <OurStorySection />
         <EsteticaAnimalSection />
@@ -92,6 +98,8 @@ export default function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
+        couponApplied={couponApplied}
+        onToggleCoupon={() => setCouponApplied((prev) => !prev)}
       />
 
       <SocialProofToast />

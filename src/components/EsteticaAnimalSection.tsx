@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { CalendarCheck, Check, ChevronDown, MessageCircle, Scissors } from 'lucide-react';
+import {
+  CalendarCheck,
+  Check,
+  ChevronDown,
+  Clock,
+  Lightbulb,
+  MessageCircle,
+  Scissors,
+  Sparkles,
+} from 'lucide-react';
 import {
   buildWhatsAppUrl,
   formatBRL,
@@ -7,6 +16,7 @@ import {
   MEDIA_ASSETS,
   PACKAGE_POLICIES,
   PET_SERVICES,
+  SMALL_DOG_GROOMING,
 } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
 import { FloatingParticles } from './FloatingParticles';
@@ -154,6 +164,114 @@ export function EsteticaAnimalSection() {
                 );
               })}
             </div>
+          </div>
+        </div>
+
+        {/* Banho & Tosa para Porte Pequeno até 10kg */}
+        <div className="mt-12 glass-light rounded-3xl p-6 sm:p-8 lg:p-10 text-[#0B0B0E]">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-black/10">
+            <div>
+              <p className="text-xs sm:text-sm font-semibold text-[#B45309] tracking-wide">
+                Tabela Avulsa · Porte Pequeno (até 10kg)
+              </p>
+              <h3
+                className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#0B0B0E]"
+                style={{ textWrap: 'balance' }}
+              >
+                {SMALL_DOG_GROOMING.title}
+              </h3>
+              <p className="mt-1.5 text-sm text-[#3F4350]">
+                {SMALL_DOG_GROOMING.subtitle}
+              </p>
+            </div>
+            <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0B0B0E] bg-[#FACC15]/30 border border-[#FACC15] px-3.5 py-2 rounded-xl whitespace-nowrap self-start md:self-auto">
+              <Clock className="w-4 h-4 text-[#B45309] shrink-0" aria-hidden="true" />
+              <span>{SMALL_DOG_GROOMING.waitFee}</span>
+            </p>
+          </div>
+
+          {/* 3 Haircut Tier Cards */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {SMALL_DOG_GROOMING.options.map((opt) => {
+              const optWhatsApp = buildWhatsAppUrl(
+                `Olá! Gostaria de agendar Banho & Tosa para Porte Pequeno até 10kg — Opção: ${opt.name} (${formatBRL(
+                  opt.price
+                )}) na PlayFul Pets Brasil.`
+              );
+              return (
+                <article
+                  key={opt.id}
+                  className="rounded-2xl bg-white/75 backdrop-blur-md border border-black/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-[#FACC15] transition-colors"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <h4 className="font-display text-lg font-bold text-[#0B0B0E] leading-snug">
+                        {opt.name}
+                      </h4>
+                      <span className="font-display text-2xl font-extrabold text-[#0B0B0E] tabular-nums whitespace-nowrap">
+                        {formatBRL(opt.price)}
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-xs sm:text-sm text-[#3F4350] leading-relaxed">
+                      {opt.description}
+                    </p>
+                  </div>
+
+                  <a
+                    href={optWhatsApp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onMouseEnter={() => arcadeAudio.playHoverBlip()}
+                    onClick={() => arcadeAudio.playLevelUp()}
+                    className="mt-5 w-full inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2.5 rounded-xl btn-glow-yellow text-xs sm:text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0E]"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>Agendar {opt.name.split(' ')[0]}</span>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Importante saber & Idade mínima */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-2xl bg-white/70 border border-black/10 p-5">
+              <p className="inline-flex items-center gap-2 font-display text-sm sm:text-base font-bold text-[#0B0B0E]">
+                <Lightbulb className="w-4 h-4 text-[#B45309] shrink-0" aria-hidden="true" />
+                <span>Importante saber</span>
+              </p>
+              <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[#3F4350] leading-relaxed">
+                {SMALL_DOG_GROOMING.importantNotes.map((note) => (
+                  <li key={note} className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-white/70 border border-black/10 p-5">
+              <p className="inline-flex items-center gap-2 font-display text-sm sm:text-base font-bold text-[#0B0B0E]">
+                <Scissors className="w-4 h-4 text-[#B45309] shrink-0" aria-hidden="true" />
+                <span>Idade mínima</span>
+              </p>
+              <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[#3F4350] leading-relaxed">
+                {SMALL_DOG_GROOMING.minimumAges.map((age) => (
+                  <li key={age} className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{age}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Caring Message */}
+          <div className="mt-5 rounded-2xl bg-[#FACC15]/20 border border-[#FACC15]/60 p-4 sm:p-5 flex items-start gap-3">
+            <Sparkles className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-xs sm:text-sm font-medium text-[#0B0B0E] leading-relaxed">
+              {SMALL_DOG_GROOMING.careMessage}
+            </p>
           </div>
         </div>
 
