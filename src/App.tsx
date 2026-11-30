@@ -74,12 +74,12 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection />
+        <InstagramReelsSection />
         <ProductShowcase onAddToCart={handleAddToCart} />
         <OurStorySection />
         <EsteticaAnimalSection />
         <WhyChooseSection />
         <ReviewsSection />
-        <InstagramReelsSection />
         <FaqSection />
         <VisitStoreSection />
         <LocationAndFooter />

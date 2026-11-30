@@ -522,6 +522,28 @@ export const INSTAGRAM_REELS: InstagramReel[] = [
     imageAlt: 'Reel PlayFul Pets Brasil com dicas de saúde, nutrição e pets atendidos',
     url: 'https://instagram.com/playfulpetsbrasil',
   },
+  {
+    id: 'reel-4',
+    title: 'Momentos na loja e cuidados diários',
+    topic: 'Dia a Dia',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1795993715/WhatsApp_Video_2026-11-29_at_7.39.42_PM.mp4',
+    posterImage: '/src/assets/images/hero_playful_pets_1795546561734.jpg',
+    imageAlt: 'Vídeo de rotina e atendimentos na PlayFul Pets Brasil em Curitiba',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
+  {
+    id: 'reel-5',
+    title: 'Carinho, paciência e bem-estar animal',
+    topic: 'Comunidade Pet',
+    duration: 'Reels',
+    videoUrl:
+      'https://res.cloudinary.com/oxqe07mg/video/upload/v1795993713/SnapInsta.to_AQOr3bXBh-F3iJ3nNoP_fEQ0Ip6q8N_w8lGeOwKC3SApB1iF-Gir1rZvI7yzWmNBqY3q49iTNmBoJk_0rrBh9URtUijFoPDUTHJMPIE.mp4',
+    posterImage: '/src/assets/images/reel_grooming_shihtzu_1795546563668.jpg',
+    imageAlt: 'Reel PlayFul Pets Brasil mostrando carinho e bem-estar dos pets',
+    url: 'https://instagram.com/playfulpetsbrasil',
+  },
 ];
 
 export const FAQS: FaqItem[] = [
