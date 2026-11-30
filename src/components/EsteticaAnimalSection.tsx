@@ -341,25 +341,25 @@ export function EsteticaAnimalSection() {
         </div>
 
         {/* Quick Booking Bar with Pet Size Selector */}
-        <div className="mt-8 glass-dark bg-[#0B0B0E]/95 text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div className="mt-8 glass-light text-[#0B0B0E] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div>
-            <p className="text-xs font-semibold text-[#FACC15]">
+            <p className="text-xs font-bold text-[#B45309]">
               Agendamento Avulso com Hora Marcada via WhatsApp
             </p>
-            <p className="font-display text-lg sm:text-xl font-bold mt-1">
+            <p className="font-display text-lg sm:text-xl font-bold mt-1 text-[#0B0B0E]">
               Serviço selecionado: {selectedService.title}
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-medium text-white/80 whitespace-nowrap">
+              <span className="text-xs sm:text-sm font-semibold text-[#0B0B0E] whitespace-nowrap">
                 Porte do pet:
               </span>
               <div
                 role="group"
                 aria-label="Selecionar porte do pet"
-                className="inline-flex items-center p-1 rounded-lg bg-white/10 border border-white/15"
+                className="inline-flex items-center p-1 rounded-lg bg-black/5 border border-black/15"
               >
                 {PET_SIZES.map((size) => {
                   const active = petSize === size;
@@ -371,10 +371,10 @@ export function EsteticaAnimalSection() {
                         arcadeAudio.playMenuPop();
                         setPetSize(size);
                       }}
-                      className={`min-h-[34px] px-3 py-1 rounded-md text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] ${
+                      className={`min-h-[34px] px-3 py-1 rounded-md text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0E] ${
                         active
-                          ? 'btn-glow-yellow'
-                          : 'text-white/85 hover:text-white'
+                          ? 'btn-glow-dark'
+                          : 'text-[#0B0B0E] hover:bg-black/10'
                       }`}
                     >
                       {size}
@@ -390,7 +390,7 @@ export function EsteticaAnimalSection() {
               rel="noopener noreferrer"
               onMouseEnter={() => arcadeAudio.playHoverBlip()}
               onClick={() => arcadeAudio.playLevelUp()}
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-xl btn-glow-yellow text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-xl btn-glow-yellow text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0E]"
             >
               <CalendarCheck className="w-4 h-4" aria-hidden="true" />
               <span>Agendar Horário no WhatsApp</span>
