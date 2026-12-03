@@ -492,6 +492,60 @@ export const BATH_COMBO_EXTRAS = {
   ] as BathComboExtraItem[],
 };
 
+export interface StandaloneServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  uniformLabel?: string;
+  uniformPrice?: number;
+  tierPrices?: { label: string; price: number }[];
+}
+
+export const STANDALONE_NO_BATH_SERVICES = {
+  title: 'Serviços Avulsos sem Banho',
+  subtitle: 'Atendimento pontual com hora marcada para manutenção, higiene e acabamento estético',
+  requirementNote:
+    'Para os serviços de personalização sem banho, o animalzinho deve estar limpo e escovado.',
+  items: [
+    {
+      id: 'avulso-corte-unha',
+      title: 'Corte de Unha',
+      description: 'Corte cuidadoso respeitando o conforto e o limite seguro das patinhas',
+      tierPrices: [
+        { label: 'Porte P e M', price: 10.0 },
+        { label: 'Porte G', price: 15.0 },
+      ],
+    },
+    {
+      id: 'avulso-tosa-higienica',
+      title: 'Tosa Higiênica',
+      description: 'Franja, óculos, sola das patinhas e área íntima',
+      uniformLabel: 'Todos os Portes',
+      uniformPrice: 25.0,
+    },
+    {
+      id: 'avulso-personalizacao-patinha',
+      title: 'Personalização de Patinha',
+      description: 'Acabamento e modelagem detalhada das patinhas sem banho',
+      tierPrices: [
+        { label: 'Porte P', price: 20.0 },
+        { label: 'Porte M', price: 25.0 },
+        { label: 'Porte G', price: 30.0 },
+      ],
+    },
+    {
+      id: 'avulso-personalizacao-rostinho',
+      title: 'Personalização de Rostinho',
+      description: 'Modelagem facial delicada valorizando o olhar e a expressão do pet',
+      tierPrices: [
+        { label: 'Porte P', price: 20.0 },
+        { label: 'Porte M', price: 25.0 },
+        { label: 'Porte G', price: 30.0 },
+      ],
+    },
+  ] as StandaloneServiceItem[],
+};
+
 export const PACKAGE_POLICIES: PackagePolicyBlock[] = [
   {
     id: 'horarios-remarcacoes',

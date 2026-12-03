@@ -19,6 +19,7 @@ import {
   PET_SERVICES,
   SINGLE_BATH_PRICING,
   SMALL_DOG_GROOMING,
+  STANDALONE_NO_BATH_SERVICES,
 } from '../data/storeData';
 import { arcadeAudio } from '../utils/arcadeAudio';
 import { FloatingParticles } from './FloatingParticles';
@@ -350,6 +351,97 @@ export function EsteticaAnimalSection() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+
+        {/* Serviços Avulsos sem Banho */}
+        <div className="mt-8 glass-light rounded-3xl p-6 sm:p-8 lg:p-10 text-[#0B0B0E]">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-6 border-b border-black/10">
+            <div>
+              <p className="text-xs sm:text-sm font-semibold text-[#B45309] tracking-wide">
+                Atendimento Pontual · Sem Banho
+              </p>
+              <h3
+                className="mt-1.5 font-display text-2xl sm:text-3xl font-bold text-[#0B0B0E]"
+                style={{ textWrap: 'balance' }}
+              >
+                {STANDALONE_NO_BATH_SERVICES.title}
+              </h3>
+              <p className="mt-1.5 text-sm text-[#3F4350]">
+                {STANDALONE_NO_BATH_SERVICES.subtitle}
+              </p>
+            </div>
+            <a
+              href={buildWhatsAppUrl(
+                'Olá! Gostaria de agendar um Serviço Avulso sem Banho (Corte de Unha, Tosa Higiênica ou Personalização) na PlayFul Pets Brasil.'
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={() => arcadeAudio.playHoverBlip()}
+              onClick={() => arcadeAudio.playLevelUp()}
+              className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-xl btn-glow-yellow text-xs sm:text-sm whitespace-nowrap shrink-0 self-start md:self-auto"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Agendar Serviço sem Banho</span>
+            </a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {STANDALONE_NO_BATH_SERVICES.items.map((item) => (
+              <article
+                key={item.id}
+                className="rounded-2xl bg-white/80 backdrop-blur-md border border-black/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm"
+              >
+                <div>
+                  <h4 className="font-display text-lg font-bold text-[#0B0B0E]">
+                    {item.title}
+                  </h4>
+                  <p className="mt-1.5 text-xs sm:text-sm text-[#4A4E5A] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-black/10">
+                  {item.uniformPrice !== undefined && (
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-xs sm:text-sm font-semibold text-[#555966]">
+                        {item.uniformLabel}
+                      </span>
+                      <span className="font-display text-xl font-extrabold text-[#0B0B0E] tabular-nums">
+                        {formatBRL(item.uniformPrice)}
+                      </span>
+                    </div>
+                  )}
+
+                  {item.tierPrices && (
+                    <div
+                      className={`grid gap-2.5 text-center ${
+                        item.tierPrices.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+                      }`}
+                    >
+                      {item.tierPrices.map((tp) => (
+                        <div
+                          key={tp.label}
+                          className="rounded-lg bg-[#F7F7F8] border border-black/10 py-2 px-2.5"
+                        >
+                          <p className="text-xs font-semibold text-[#555966]">{tp.label}</p>
+                          <p className="font-display text-base font-extrabold text-[#0B0B0E] tabular-nums">
+                            {formatBRL(tp.price)}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl bg-[#FACC15]/20 border border-[#FACC15]/70 p-4 sm:p-5 flex items-start gap-3">
+            <Lightbulb className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="text-xs sm:text-sm font-semibold text-[#0B0B0E] leading-relaxed">
+              * {STANDALONE_NO_BATH_SERVICES.requirementNote}
+            </p>
           </div>
         </div>
 
