@@ -324,6 +324,174 @@ export const SMALL_DOG_GROOMING = {
     'Todas essas precauções são pensadas com muito carinho para garantir não só a estética, mas principalmente o bem-estar e a saúde do seu bebê. Para nós, cuidar da saúde é tão importante quanto deixar seu pet lindo e feliz!',
 };
 
+export interface SingleBathCoatOption {
+  id: string;
+  coatLabel: string;
+  breeds: string;
+  price: number;
+}
+
+export interface SingleBathTier {
+  id: string;
+  sizeLabel: string;
+  weightLabel: string;
+  options: SingleBathCoatOption[];
+}
+
+export const SINGLE_BATH_PRICING = {
+  title: 'Valores de Banhos Avulsos',
+  includedSummary:
+    'Banho com escovação sem desembolo · Perfume · Enfeite · Escovação dental (necessário trazer escova ou adquirir uma na loja) · Limpeza externa de ouvido · Corte de unha',
+  largeDogPrompt: 'A partir de 26kg: orçar direto no WhatsApp.',
+  tiers: [
+    {
+      id: 'banho-pequeno-10kg',
+      sizeLabel: 'Porte Pequeno',
+      weightLabel: 'até 10kg',
+      options: [
+        {
+          id: 'p-curto',
+          coatLabel: 'Pelo Curto',
+          breeds: 'Pinscher, Caramelo, Pug, Buldogue Francês, Basset, Chihuahua entre outros',
+          price: 55.0,
+        },
+        {
+          id: 'p-medio',
+          coatLabel: 'Pelo Médio',
+          breeds: 'SRD, Lhasa, Spitz, Shih-tzu, York, Fiapo de Manga, Maltês, Poodle entre outros',
+          price: 60.0,
+        },
+        {
+          id: 'p-longo',
+          coatLabel: 'Pelo Longo',
+          breeds: 'SRD, Lhasa, Spitz, Shih-tzu, York entre outros',
+          price: 65.0,
+        },
+      ],
+    },
+    {
+      id: 'banho-medio-11-15kg',
+      sizeLabel: 'Porte Médio',
+      weightLabel: '11kg até 15kg',
+      options: [
+        {
+          id: 'm1-curto',
+          coatLabel: 'Pelo Curto',
+          breeds: 'Caramelo, SRD, Buldogue Inglês, Basset, Beagle entre outros',
+          price: 65.0,
+        },
+        {
+          id: 'm1-medio',
+          coatLabel: 'Pelo Médio',
+          breeds: 'SRD, Lhasa, Spitz, Shih-tzu, York, Cocker entre outros',
+          price: 70.0,
+        },
+        {
+          id: 'm1-longo',
+          coatLabel: 'Pelo Longo',
+          breeds: 'SRD, Lhasa, Spitz, Shih-tzu, York entre outros',
+          price: 80.0,
+        },
+      ],
+    },
+    {
+      id: 'banho-medio-16-25kg',
+      sizeLabel: 'Porte Médio',
+      weightLabel: '16kg até 25kg',
+      options: [
+        {
+          id: 'm2-curto',
+          coatLabel: 'Pelo Curto',
+          breeds: 'Caramelo, SRD, Buldogue Inglês, Basset entre outros',
+          price: 65.0,
+        },
+        {
+          id: 'm2-medio',
+          coatLabel: 'Pelo Médio',
+          breeds: 'SRD, Lhasa, Spitz, York entre outros',
+          price: 70.0,
+        },
+        {
+          id: 'm2-longo',
+          coatLabel: 'Pelo Longo',
+          breeds: 'SRD, Lhasa, Spitz, Shih-tzu, York entre outros',
+          price: 80.0,
+        },
+      ],
+    },
+  ] as SingleBathTier[],
+};
+
+export interface BathComboExtraItem {
+  id: string;
+  title: string;
+  description?: string;
+  uniformLabel?: string;
+  uniformPrice?: number;
+  sizePrices?: { size: 'P' | 'M' | 'G'; price: number }[];
+  evaluationOnly?: string;
+}
+
+export const BATH_COMBO_EXTRAS = {
+  title: 'Serviços extras no combo com banho',
+  subtitle: 'Adicione cuidados de acabamento, hidratação e remoção de subpelo junto ao banho avulso',
+  items: [
+    {
+      id: 'extra-tosa-higienica',
+      title: 'Tosa Higiênica',
+      description: 'Franja, óculos, sola das patinhas e área íntima',
+      uniformLabel: 'Todos os Portes',
+      uniformPrice: 10.0,
+    },
+    {
+      id: 'extra-hidratacao',
+      title: 'Hidratação',
+      description: 'Nutrição e maciez intensa para a pelagem',
+      sizePrices: [
+        { size: 'P', price: 30.0 },
+        { size: 'M', price: 45.0 },
+        { size: 'G', price: 60.0 },
+      ],
+    },
+    {
+      id: 'extra-subpelo',
+      title: 'Remoção de Subpelo',
+      description: 'Redução de queda de pelos mortos e maior conforto térmico',
+      sizePrices: [
+        { size: 'P', price: 30.0 },
+        { size: 'M', price: 40.0 },
+        { size: 'G', price: 50.0 },
+      ],
+    },
+    {
+      id: 'extra-patinha',
+      title: 'Personalização de Patinha',
+      description: 'Acabamento detalhado e arredondamento das patinhas',
+      sizePrices: [
+        { size: 'P', price: 10.0 },
+        { size: 'M', price: 15.0 },
+        { size: 'G', price: 20.0 },
+      ],
+    },
+    {
+      id: 'extra-rostinho',
+      title: 'Personalização de Rostinho',
+      description: 'Acabamento delicado respeitando a expressão natural do pet',
+      sizePrices: [
+        { size: 'P', price: 10.0 },
+        { size: 'M', price: 15.0 },
+        { size: 'G', price: 20.0 },
+      ],
+    },
+    {
+      id: 'extra-desembolo',
+      title: 'Desembolo',
+      description: 'Remoção cuidadosa de nós conforme sensibilidade e volume da pelagem',
+      evaluationOnly: 'Necessário avaliação presencial',
+    },
+  ] as BathComboExtraItem[],
+};
+
 export const PACKAGE_POLICIES: PackagePolicyBlock[] = [
   {
     id: 'horarios-remarcacoes',
