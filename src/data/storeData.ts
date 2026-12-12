@@ -320,14 +320,14 @@ export const PRODUCTS: Product[] = [
     id: 'simparic-120mg-1cp',
     name: 'Antipulgas Simparic 120mg para Cães 40 a 60kg (1 comprimido)',
     subtitle:
-      'Elimina 100% de pulgas e carrapatos; comprimido mastigável e altamente palatável; combate também três tipos de sarnas. Indicado para cães a partir de 8 semanas de idade; começa a agir em 3 horas e protege por até 35 dias. Produto original.',
+      'Embalagem com 1 comprimido. Elimina 100% de pulgas e carrapatos; comprimido mastigável e altamente palatável; combate também três tipos de sarnas. Indicado para cães a partir de 8 semanas de idade; começa a agir em 3 horas e protege por até 35 dias. Produto original.',
     category: 'Saúde & Proteção',
     tag: 'Promoção de Natal · Original',
     originalPrice: 168.99,
     price: 108.9,
     installmentNote: 'em até 2x sem juros no cartão',
     image:
-      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797032768/WhatsApp_Image_2026-12-07_at_6.24.52_PM_1.jpg',
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797032768/WhatsApp_Image_2026-12-07_at_6.24.52_PM.jpg',
     imageAlt:
       'Antipulgas Simparic 120mg para cães de 40 a 60kg embalagem com 1 comprimido mastigável',
   },
@@ -335,14 +335,14 @@ export const PRODUCTS: Product[] = [
     id: 'simparic-120mg-3cp',
     name: 'Antipulgas Simparic 120mg para Cães 40 a 60kg (3 comprimidos)',
     subtitle:
-      'Elimina 100% de pulgas e carrapatos; comprimido mastigável e altamente palatável; combate também três tipos de sarnas. Indicado para cães a partir de 8 semanas de idade; começa a agir em 3 horas e protege por até 35 dias. Produto original.',
+      'Embalagem com 3 comprimidos. Elimina 100% de pulgas e carrapatos; comprimido mastigável e altamente palatável; combate também três tipos de sarnas. Indicado para cães a partir de 8 semanas de idade; começa a agir em 3 horas e protege por até 35 dias. Produto original.',
     category: 'Saúde & Proteção',
     tag: 'Promoção de Natal · Original',
     originalPrice: 428.99,
     price: 278.9,
     installmentNote: 'em até 2x sem juros no cartão',
     image:
-      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797032768/WhatsApp_Image_2026-12-07_at_6.24.52_PM.jpg',
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797032768/WhatsApp_Image_2026-12-07_at_6.24.52_PM_1.jpg',
     imageAlt:
       'Antipulgas Simparic 120mg para cães de 40 a 60kg embalagem com 3 comprimidos mastigáveis',
   },
