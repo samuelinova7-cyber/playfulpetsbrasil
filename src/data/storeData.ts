@@ -11,7 +11,7 @@ export interface Product {
   category: Exclude<ProductCategory, 'Todos'>;
   tag?: string;
   originalPrice?: number;
-  price: number;
+  price?: number;
   installmentNote?: string;
   image: string;
   imageAlt: string;
@@ -448,6 +448,31 @@ export const PRODUCTS: Product[] = [
       'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033708/WhatsApp_Image_2026-12-11_at_8.49.07_AM.jpg',
     imageAlt:
       'Antitóxico UCB Oral frasco conta-gotas 20ml para cães e gatos',
+  },
+  {
+    id: 'biotril-biofarm-4cp',
+    name: 'Biotril Biofarm – Antiparasitário de Amplo Espectro para Cães (4 Comprimidos)',
+    subtitle:
+      'Indicado para cães na prevenção da dirofilariose (verme do coração) e tratamento/controle de vermes intestinais (ascarídeos, ancilostomídeos, cestódeos e tricurídeos). Fórmula com ivermectina, pamoato de pirantel e praziquantel; uso oral mensal. Embalagem com 4 comprimidos de 512 mg cada.',
+    category: 'Saúde & Proteção',
+    tag: 'Cães · 4 Comprimidos de 512 mg',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797034311/WhatsApp_Image_2026-12-11_at_8.49.08_AM.jpg',
+    imageAlt:
+      'Biotril Biofarm antiparasitário de amplo espectro para cães embalagem com 4 comprimidos de 512 mg',
+  },
+  {
+    id: 'therax-plus-1320mg-4cp',
+    name: 'Therax Plus 1320mg – Vermífugo de Amplo Espectro para Cães (4 Comprimidos)',
+    subtitle:
+      'Combate vermes intestinais redondos e chatos (adultos e larvas): ascarídeos, ancilostomídeos, tricurídeos e cestódeos. Praziquantel 100 mg, pamoato de pirantel 288 mg e febantel 300 mg. Dose única via oral, sem jejum prévio; cada comprimido atende até 20 kg. Embalagem com 4 comprimidos.',
+    category: 'Saúde & Proteção',
+    tag: 'Cães até 20 kg · 4 Comprimidos',
+    price: 45.0,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797034385/WhatsApp_Image_2026-12-11_at_8.49.09_AM.jpg',
+    imageAlt:
+      'Therax Plus 1320mg vermífugo de amplo espectro para cães embalagem com 4 comprimidos',
   },
   {
     id: 'kit-alimentacao-completa-caes',

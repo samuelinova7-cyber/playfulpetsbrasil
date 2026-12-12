@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Check, Package, ShoppingCart } from 'lucide-react';
+import { Check, MessageCircle, Package, ShoppingCart } from 'lucide-react';
 import {
+  buildWhatsAppUrl,
   formatBRL,
   MEDIA_ASSETS,
   PRODUCT_CATEGORIES,
@@ -198,43 +199,70 @@ export function ProductShowcase({ onAddToCart }: ProductShowcaseProps) {
 
                 <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between gap-4">
                   <div className="tabular-nums">
-                    {product.originalPrice ? (
-                      <p className="text-xs text-[#6B7080] line-through">
-                        De {formatBRL(product.originalPrice)}
-                      </p>
+                    {product.price !== undefined ? (
+                      <>
+                        {product.originalPrice ? (
+                          <p className="text-xs text-[#6B7080] line-through">
+                            De {formatBRL(product.originalPrice)}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-[#6B7080]">Preço especial</p>
+                        )}
+                        <p className="font-display text-xl font-extrabold text-[#0B0B0E]">
+                          {formatBRL(product.price)}
+                        </p>
+                        {product.installmentNote && (
+                          <p className="text-[11px] font-semibold text-[#B45309] mt-0.5">
+                            {product.installmentNote}
+                          </p>
+                        )}
+                      </>
                     ) : (
-                      <p className="text-xs text-[#6B7080]">Preço especial</p>
-                    )}
-                    <p className="font-display text-xl font-extrabold text-[#0B0B0E]">
-                      {formatBRL(product.price)}
-                    </p>
-                    {product.installmentNote && (
-                      <p className="text-[11px] font-semibold text-[#B45309] mt-0.5">
-                        {product.installmentNote}
-                      </p>
+                      <>
+                        <p className="text-xs text-[#6B7080]">Atendimento direto</p>
+                        <p className="font-display text-base font-extrabold text-[#0B0B0E]">
+                          Sob consulta
+                        </p>
+                      </>
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleBuyClick(product)}
-                    onMouseEnter={() => arcadeAudio.playHoverBlip()}
-                    className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl text-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0E] ${
-                      isAdded ? 'btn-glow-dark' : 'btn-glow-yellow'
-                    }`}
-                  >
-                    {isAdded ? (
-                      <>
-                        <Check className="w-4 h-4" aria-hidden="true" />
-                        <span>Adicionado</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingCart className="w-4 h-4" aria-hidden="true" />
-                        <span>Comprar</span>
-                      </>
-                    )}
-                  </button>
+                  {product.price !== undefined ? (
+                    <button
+                      type="button"
+                      onClick={() => handleBuyClick(product)}
+                      onMouseEnter={() => arcadeAudio.playHoverBlip()}
+                      className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl text-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0E] ${
+                        isAdded ? 'btn-glow-dark' : 'btn-glow-yellow'
+                      }`}
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="w-4 h-4" aria-hidden="true" />
+                          <span>Adicionado</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-4 h-4" aria-hidden="true" />
+                          <span>Comprar</span>
+                        </>
+                      )}
+                    </button>
+                  ) : (
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Olá, PlayFul Pets Brasil! Gostaria de consultar o valor e a disponibilidade do produto: ${product.name}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => arcadeAudio.playHoverBlip()}
+                      onClick={() => arcadeAudio.playMenuPop()}
+                      className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl btn-glow-green text-sm whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0E]"
+                    >
+                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                      <span>Consultar</span>
+                    </a>
+                  )}
                 </div>
               </article>
             );

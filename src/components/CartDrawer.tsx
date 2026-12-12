@@ -47,7 +47,7 @@ export function CartDrawer({
   if (!isOpen) return null;
 
   const subtotal = items.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+    (sum, item) => sum + (item.product.price ?? 0) * item.quantity,
     0
   );
   const discountAmount = couponApplied ? subtotal * 0.05 : 0;
@@ -60,7 +60,7 @@ export function CartDrawer({
       ...items.map(
         (item) =>
           `• ${item.quantity}x ${item.product.name} (${formatBRL(
-            item.product.price * item.quantity
+            (item.product.price ?? 0) * item.quantity
           )})`
       ),
       '',
@@ -173,7 +173,7 @@ export function CartDrawer({
                         {product.name}
                       </p>
                       <p className="mt-1 text-sm font-bold text-[#0B0B0E] tabular-nums">
-                        {formatBRL(product.price * quantity)}
+                        {formatBRL((product.price ?? 0) * quantity)}
                       </p>
 
                       <div className="mt-2.5 flex items-center justify-between">
