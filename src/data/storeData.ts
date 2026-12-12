@@ -475,6 +475,76 @@ export const PRODUCTS: Product[] = [
       'Therax Plus 1320mg vermífugo de amplo espectro para cães embalagem com 4 comprimidos',
   },
   {
+    id: 'nausetrat-ucbvet-20ml',
+    name: 'Nausetrat UCBVET – Antiemético Solução Oral 20ml',
+    subtitle:
+      'Indicado para cães e gatos no controle de náuseas, vômitos, distúrbios digestivos, gases (meteorismo), espasmos pilóricos, soluços persistentes e intolerância digestiva a medicamentos. Contém cloridrato de metoclopramida 500 mg/100 mL; frasco conta-gotas de 20 mL de uso oral.',
+    category: 'Saúde & Proteção',
+    tag: 'Cães e Gatos · 20 mL',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797035727/WhatsApp_Image_2026-12-11_at_8.49.11_AM.jpg',
+    imageAlt:
+      'Nausetrat UCBVET antiemético solução oral frasco conta-gotas 20ml para cães e gatos',
+  },
+  {
+    id: 'soft-care-psk-repair-50g',
+    name: 'Soft Care PSK Repair System – Loção Hidratante e Cicatrizante 50g',
+    subtitle:
+      'Indicado para cães e gatos na recuperação de áreas lesionadas e sensibilizadas, promovendo hidratação, cicatrização e restauração da barreira epidérmica. Com Calêndula, Aloe Vera, Confrei, Pantenol e Benzoato de Denatônio (agente amargante que inibe a lambedura). Uso tópico sobre pele limpa e seca.',
+    category: 'Saúde & Proteção',
+    tag: 'Cães e Gatos · 50g',
+    price: 87.99,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797035874/WhatsApp_Image_2026-12-11_at_8.49.12_AM.jpg',
+    imageAlt:
+      'Soft Care PSK Repair System loção hidratante e cicatrizante 50g para cães e gatos',
+  },
+  {
+    id: 'predivet-5mg-10cp',
+    name: 'Predivet 5 mg Anti-inflamatório Mundo Animal (10 Comprimidos)',
+    subtitle:
+      'Indicado para cães e gatos de todos os portes. Anti-inflamatório à base de prednisolona (5 mg por comprimido) para tratamento dos sintomas de dermatopatias alérgicas, podendo ser administrado com a ração conforme orientação veterinária. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 25.0,
+    price: 21.5,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797035990/WhatsApp_Image_2026-12-11_at_8.49.14_AM.jpg',
+    imageAlt:
+      'Predivet 5 mg anti-inflamatório para cães e gatos Mundo Animal caixa com 10 comprimidos',
+  },
+  {
+    id: 'meloxiflex-2mg-5cp',
+    name: 'Meloxiflex 2,0mg – Anti-inflamatório e Analgésico (5 Comprimidos)',
+    subtitle:
+      'Indicado para cães e gatos em processos inflamatórios agudos, pós-operatórios, lesões traumáticas e doenças osteomusculares. Ação anti-inflamatória, analgésica e antipirética com meloxicam 2,0 mg por comprimido palatável sulcado. Embalagem com 5 comprimidos.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · 2,0 mg',
+    originalPrice: 29.0,
+    price: 22.0,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797036053/WhatsApp_Image_2026-12-11_at_8.49.15_AM.jpg',
+    imageAlt:
+      'Meloxiflex 2,0mg anti-inflamatório e analgésico para cães e gatos caixa com 5 comprimidos',
+  },
+  {
+    id: 'meloxiflex-05mg-5cp',
+    name: 'Meloxiflex 0,5mg – Anti-inflamatório e Analgésico (5 Comprimidos)',
+    subtitle:
+      'Indicado para cães e gatos em inflamações agudas, pós-operatórios, lesões traumáticas e doenças osteomusculares. Ação anti-inflamatória, analgésica e antipirética com meloxicam 0,5 mg por comprimido palatável sulcado. Embalagem com 5 comprimidos.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · 0,5 mg',
+    originalPrice: 22.0,
+    price: 16.0,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797036182/WhatsApp_Image_2026-12-11_at_8.49.16_AM.jpg',
+    imageAlt:
+      'Meloxiflex 0,5mg anti-inflamatório e analgésico para cães e gatos caixa com 5 comprimidos',
+  },
+  {
     id: 'kit-alimentacao-completa-caes',
     name: 'Kit Alimentação Completa (Cães)',
     subtitle:
