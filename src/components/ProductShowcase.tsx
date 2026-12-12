@@ -208,6 +208,11 @@ export function ProductShowcase({ onAddToCart }: ProductShowcaseProps) {
                     <p className="font-display text-xl font-extrabold text-[#0B0B0E]">
                       {formatBRL(product.price)}
                     </p>
+                    {product.installmentNote && (
+                      <p className="text-[11px] font-semibold text-[#B45309] mt-0.5">
+                        {product.installmentNote}
+                      </p>
+                    )}
                   </div>
 
                   <button

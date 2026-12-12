@@ -12,6 +12,7 @@ export interface Product {
   tag?: string;
   originalPrice?: number;
   price: number;
+  installmentNote?: string;
   image: string;
   imageAlt: string;
 }
@@ -165,6 +166,289 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
 ];
 
 export const PRODUCTS: Product[] = [
+  {
+    id: 'simparic-trio-3mg-1cp',
+    name: 'Antipulgas Simparic Trio 3mg para Cães 1,25 a 2,5kg (1 comprimido)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 108.99,
+    price: 86.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797029569/WhatsApp_Image_2026-12-07_at_3.29.37_PM_1.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 3mg para cães de 1,25 a 2,5kg caixa com 1 comprimido mastigável',
+  },
+  {
+    id: 'simparic-trio-3mg-3cp',
+    name: 'Antipulgas Simparic Trio 3mg para Cães 1,25 a 2,5kg (3 comprimidos)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 288.99,
+    price: 259.99,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797029570/WhatsApp_Image_2026-12-07_at_3.29.37_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 3mg para cães de 1,25 a 2,5kg caixa com 3 comprimidos mastigáveis',
+  },
+  {
+    id: 'simparic-trio-6mg-1cp',
+    name: 'Antipulgas Simparic Trio 6mg para Cães 2,6 a 5kg (1 comprimido)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 108.99,
+    price: 86.99,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797030711/WhatsApp_Image_2026-12-07_at_3.33.34_PM_1.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 6mg para cães de 2,6 a 5kg caixa com 1 comprimido mastigável',
+  },
+  {
+    id: 'simparic-trio-6mg-3cp',
+    name: 'Antipulgas Simparic Trio 6mg para Cães 2,6 a 5kg (3 comprimidos)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 325.9,
+    price: 259.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797030711/WhatsApp_Image_2026-12-07_at_3.33.34_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 6mg para cães de 2,6 a 5kg caixa com 3 comprimidos mastigáveis',
+  },
+  {
+    id: 'simparic-trio-12mg-1cp',
+    name: 'Antipulgas Simparic Trio 12mg para Cães 5,1 a 10kg (1 comprimido)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 122.9,
+    price: 98.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797030849/WhatsApp_Image_2026-12-07_at_6.22.50_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 12mg para cães de 5,1 a 10kg caixa com 1 comprimido mastigável',
+  },
+  {
+    id: 'simparic-trio-12mg-3cp',
+    name: 'Antipulgas Simparic Trio 12mg para Cães 5,1 a 10kg (3 comprimidos)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 320.99,
+    price: 258.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797031930/WhatsApp_Image_2026-12-07_at_6.22.52_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 12mg para cães de 5,1 a 10kg caixa com 3 comprimidos mastigáveis',
+  },
+  {
+    id: 'simparic-trio-24mg-1cp',
+    name: 'Antipulgas Simparic Trio 24mg para Cães 10,1 a 20kg (1 comprimido)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 147.99,
+    price: 117.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797031139/WhatsApp_Image_2026-12-07_at_6.23.40_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 24mg para cães de 10,1 a 20kg caixa com 1 comprimido mastigável',
+  },
+  {
+    id: 'simparic-trio-24mg-3cp',
+    name: 'Antipulgas Simparic Trio 24mg para Cães 10,1 a 20kg (3 comprimidos)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 443.97,
+    price: 349.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797030999/WhatsApp_Image_2026-12-07_at_6.23.39_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 24mg para cães de 10,1 a 20kg caixa com 3 comprimidos mastigáveis',
+  },
+  {
+    id: 'simparic-trio-48mg-1cp',
+    name: 'Antipulgas Simparic Trio 48mg para Cães 20,1 a 40kg (1 comprimido)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 167.99,
+    price: 133.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797032483/WhatsApp_Image_2026-12-07_at_6.24.18_PM_1.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 48mg para cães de 20,1 a 40kg caixa com 1 comprimido mastigável',
+  },
+  {
+    id: 'simparic-trio-48mg-3cp',
+    name: 'Antipulgas Simparic Trio 48mg para Cães 20,1 a 40kg (3 comprimidos)',
+    subtitle:
+      'Proteção contra pulgas e carrapatos; atua contra vermes intestinais; auxilia na prevenção do verme do coração e verme pulmonar. Comprimido mastigável e palatável com 35 dias de proteção. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 503.97,
+    price: 399.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797031252/WhatsApp_Image_2026-12-07_at_6.24.18_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic Trio 48mg para cães de 20,1 a 40kg caixa com 3 comprimidos mastigáveis',
+  },
+  {
+    id: 'simparic-120mg-1cp',
+    name: 'Antipulgas Simparic 120mg para Cães 40 a 60kg (1 comprimido)',
+    subtitle:
+      'Elimina 100% de pulgas e carrapatos; comprimido mastigável e altamente palatável; combate também três tipos de sarnas. Indicado para cães a partir de 8 semanas de idade; começa a agir em 3 horas e protege por até 35 dias. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 168.99,
+    price: 108.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797032768/WhatsApp_Image_2026-12-07_at_6.24.52_PM_1.jpg',
+    imageAlt:
+      'Antipulgas Simparic 120mg para cães de 40 a 60kg embalagem com 1 comprimido mastigável',
+  },
+  {
+    id: 'simparic-120mg-3cp',
+    name: 'Antipulgas Simparic 120mg para Cães 40 a 60kg (3 comprimidos)',
+    subtitle:
+      'Elimina 100% de pulgas e carrapatos; comprimido mastigável e altamente palatável; combate também três tipos de sarnas. Indicado para cães a partir de 8 semanas de idade; começa a agir em 3 horas e protege por até 35 dias. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 428.99,
+    price: 278.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797032768/WhatsApp_Image_2026-12-07_at_6.24.52_PM.jpg',
+    imageAlt:
+      'Antipulgas Simparic 120mg para cães de 40 a 60kg embalagem com 3 comprimidos mastigáveis',
+  },
+  {
+    id: 'biscoito-special-dog-ultralife-500g',
+    name: 'Biscoito Special Dog Ultralife para Cães Adultos Original 500 g',
+    subtitle:
+      'Indicado para cães adultos de todos os portes; auxilia na saúde articular e contribui para o cuidado oral. Sabor Aveia e Mel, sem adição de corante, açúcar ou transgênicos.',
+    category: 'Rações & Petiscos',
+    tag: 'Promoção de Natal · Aveia & Mel',
+    originalPrice: 25.99,
+    price: 16.5,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033084/WhatsApp_Image_2026-12-11_at_8.49.01_AM.jpg',
+    imageAlt:
+      'Biscoito Special Dog Ultralife Original 500g sabor Aveia e Mel para cães adultos',
+  },
+  {
+    id: 'revolution-plus-gatos-1pipeta',
+    name: 'Antipulgas Revolution Plus para Gatos de 2,6 kg a 5 kg (1 pipeta)',
+    subtitle:
+      'Indicado para gatos a partir de 8 semanas. Age em 6 horas contra pulgas, secagem rápida em 4 horas e duração de 35 dias por aplicação. Proteção completa 6 em 1: pulgas (ovos e larvas), carrapatos, ácaros de orelha, 2 vermes intestinais e verme do coração.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Especial Gatos',
+    originalPrice: 114.99,
+    price: 85.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033155/WhatsApp_Image_2026-12-11_at_8.49.03_AM.jpg',
+    imageAlt:
+      'Antipulgas Revolution Plus para gatos de 2,6 a 5kg com 1 pipeta de aplicação tópica',
+  },
+  {
+    id: 'revolution-plus-gatos-3pipetas',
+    name: 'Antipulgas Revolution Plus para Gatos de 2,6 kg a 5 kg (3 pipetas)',
+    subtitle:
+      'Indicado para gatos a partir de 8 semanas. Age em 6 horas contra pulgas, secagem rápida em 4 horas e duração de 35 dias por aplicação. Proteção completa 6 em 1: pulgas (ovos e larvas), carrapatos, ácaros de orelha, 2 vermes intestinais e verme do coração.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Especial Gatos',
+    originalPrice: 271.99,
+    price: 203.5,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033154/WhatsApp_Image_2026-12-11_at_8.49.03_AM_1.jpg',
+    imageAlt:
+      'Antipulgas Revolution Plus para gatos de 2,6 a 5kg caixa com 3 pipetas de aplicação tópica',
+  },
+  {
+    id: 'vermitril-cat-1mg',
+    name: 'Vermitril Cat 1mg – Antiparasitário para Gatos',
+    subtitle:
+      'Indicado para gatos a partir de 700 g; auxilia no combate a pulgas, carrapatos, sarnas, vermes intestinais e dirofilariose (verme do coração). Comprimidos mastigáveis sabor carne com ivermectina 1 mg.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Especial Gatos',
+    originalPrice: 35.0,
+    price: 22.0,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033255/WhatsApp_Image_2026-12-11_at_8.49.04_AM.jpg',
+    imageAlt:
+      'Vermitril Cat 1mg antiparasitário mastigável sabor carne para gatos',
+  },
+  {
+    id: 'vermitril-max-12mg',
+    name: 'Vermitril Max 12mg – Antiparasitário para Cães',
+    subtitle:
+      'Indicado para cães conforme o peso do animal. Ação antiparasitária 4 em 1 contra pulgas, carrapatos, sarnas e vermes internos. Comprimidos mastigáveis com sabor agradável para fácil aceitação.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Ação 4 em 1',
+    originalPrice: 42.0,
+    price: 25.0,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033408/WhatsApp_Image_2026-12-11_at_8.49.05_AM.jpg',
+    imageAlt:
+      'Vermitril Max 12mg antiparasitário 4 em 1 mastigável para cães',
+  },
+  {
+    id: 'vermitril-plus-15-30kg',
+    name: 'Vermitril Plus – Antiparasitário para Cães de 15 kg a 30 kg (4 comprimidos)',
+    subtitle:
+      'Indicado para cães entre 15 kg e 30 kg. Ação tripla contra carrapatos, pulgas, sarnas e vermes; fórmula com ivermectina 6 mg, pamoato de pirantel 144 mg e praziquantel 50 mg. Embalagem com 4 comprimidos.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Ação Tripla',
+    originalPrice: 30.0,
+    price: 20.0,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033593/WhatsApp_Image_2026-12-11_at_8.49.06_AM_1.jpg',
+    imageAlt:
+      'Vermitril Plus antiparasitário com 4 comprimidos para cães de 15 kg a 30 kg',
+  },
+  {
+    id: 'antitoxico-ucb-oral-20ml',
+    name: 'Antitóxico UCB Oral para Cães e Gatos 20ml',
+    subtitle:
+      'Indicado para cães e gatos no tratamento e prevenção de intoxicações e afecções hepáticas por doenças infecciosas. Excelente ação hepatoprotetora e lipotrópica que previne e trata hipovitaminoses. Frasco conta-gotas de 20 mL.',
+    category: 'Saúde & Proteção',
+    tag: 'Cães e Gatos · 20 mL',
+    price: 25.0,
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033708/WhatsApp_Image_2026-12-11_at_8.49.07_AM.jpg',
+    imageAlt:
+      'Antitóxico UCB Oral frasco conta-gotas 20ml para cães e gatos',
+  },
   {
     id: 'kit-alimentacao-completa-caes',
     name: 'Kit Alimentação Completa (Cães)',
