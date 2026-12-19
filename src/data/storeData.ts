@@ -350,14 +350,14 @@ export const PRODUCTS: Product[] = [
     id: 'biscoito-special-dog-ultralife-500g',
     name: 'Biscoito Special Dog Ultralife para Cães Adultos Original 500 g',
     subtitle:
-      'Indicado para cães adultos de todos os portes; auxilia na saúde articular e contribui para o cuidado oral. Sabor Aveia e Mel, sem adição de corante, açúcar ou transgênicos.',
+      'Indicado para cães adultos de todos os portes; auxilia na saúde articular e contribui para o cuidado oral. Sabor Aveia e Mel, sem adição de corante, açúcar ou transgênicos. Validade: 15.01.27.',
     category: 'Rações & Petiscos',
-    tag: 'Promoção de Natal · Aveia & Mel',
-    originalPrice: 25.99,
+    tag: 'Promoção de Natal · Validade 15.01.27',
+    originalPrice: 26.99,
     price: 16.5,
-    installmentNote: 'em até 2x sem juros no cartão',
+    installmentNote: 'Validade: 15.01.27',
     image:
-      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033084/WhatsApp_Image_2026-12-11_at_8.49.01_AM.jpg',
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797695557/WhatsApp_Image_2026-12-11_at_8.48.59_AM.jpg',
     imageAlt:
       'Biscoito Special Dog Ultralife Original 500g sabor Aveia e Mel para cães adultos',
   },
@@ -543,6 +543,122 @@ export const PRODUCTS: Product[] = [
       'https://res.cloudinary.com/oxqe07mg/image/upload/v1797036182/WhatsApp_Image_2026-12-11_at_8.49.16_AM.jpg',
     imageAlt:
       'Meloxiflex 0,5mg anti-inflamatório e analgésico para cães e gatos caixa com 5 comprimidos',
+  },
+  {
+    id: 'kinolox-50mg-10cp',
+    name: 'Kinolox 50mg – Antibiótico de Amplo Espectro para Cães e Gatos (10 Comprimidos)',
+    subtitle:
+      'Antibiótico de amplo espectro à base de enrofloxacino (50 mg por comprimido) para cães e gatos. Auxilia no tratamento de infecções bacterianas intestinais, dermatológicas (pele), respiratórias, geniturinárias (urinárias e reprodutivas) e otites (infecções de ouvido). Administração por via oral; embalagem com 10 comprimidos.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · 10 Comprimidos',
+    originalPrice: 30.5,
+    price: 26.0,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694386/WhatsApp_Image_2026-12-11_at_8.49.17_AM.jpg',
+    imageAlt:
+      'Kinolox 50mg antibiótico de amplo espectro para cães e gatos caixa com 10 comprimidos',
+  },
+  {
+    id: 'furanil-pomada-50g',
+    name: 'Furanil Pomada Antimicrobiano para Cães e Gatos 50 g',
+    subtitle:
+      'Indicado para cães, gatos e equinos. Antibiótico de longo espectro à base de clorexidina que combate infecções bacterianas e fúngicas. Indicada para uso na pele e mucosas. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 67.0,
+    price: 48.0,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694386/WhatsApp_Image_2026-12-11_at_8.49.23_AM.jpg',
+    imageAlt:
+      'Furanil pomada antimicrobiano para cães e gatos bisnaga de 50 g',
+  },
+  {
+    id: 'unguento-chemitec',
+    name: 'Unguento Chemitec – Pomada Cicatrizante e Repelente para Uso Veterinário',
+    subtitle:
+      'Auxilia na cicatrização de feridas e lesões cutâneas provocadas por castração, descorna, marcação a fogo, pequenas cirurgias e queimaduras. Atua como repelente de moscas ajudando a reduzir miíases (bicheiras) e previne contaminações bacterianas. Fórmula com óxido de zinco 15% e ácido cresílico 2%; uso tópico.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Cicatrizante',
+    originalPrice: 30.59,
+    price: 22.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694386/WhatsApp_Image_2026-12-11_at_8.49.22_AM.jpg',
+    imageAlt:
+      'Unguento Chemitec pomada cicatrizante e repelente para uso veterinário',
+  },
+  {
+    id: 'vetfresh-soft-care-10ml',
+    name: 'Lubrificante Oftálmico Vetfresh Soft Care 10 ml',
+    subtitle:
+      'Indicado para cães e gatos. Lubrificante oftálmico estéril que proporciona alívio da irritação, ardor e secura dos olhos, protegendo contra exposição solar, ar seco, calor, poeira, vento e cosméticos. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Cães e Gatos · 10 mL · Original',
+    price: 75.0,
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694385/WhatsApp_Image_2026-12-11_at_8.49.21_AM.jpg',
+    imageAlt:
+      'Lubrificante oftálmico Vetfresh Soft Care 10 ml para cães e gatos',
+  },
+  {
+    id: 'falexyl-300mg',
+    name: 'Falexyl 300mg – Antibiótico para Cães | Cefalexina',
+    subtitle:
+      'Antibiótico bactericida de amplo espectro para cães à base de cefalexina monohidratada (300 mg por comprimido palatável). Indicado principalmente para infecções bacterianas de pele e tecidos moles, infecções urinárias e outras causadas por bactérias sensíveis à cefalexina. Administração por via oral.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · 300 mg',
+    originalPrice: 73.9,
+    price: 60.75,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694385/WhatsApp_Image_2026-12-11_at_8.49.18_AM.jpg',
+    imageAlt:
+      'Falexyl 300mg antibiótico à base de cefalexina para cães',
+  },
+  {
+    id: 'vetaglos-pomada-50g',
+    name: 'Vetaglós Pomada Cicatrizante Vetnil 50 g',
+    subtitle:
+      'Pomada anti-infecciosa, epitelizante e cicatrizante para cães e gatos. Atua em ferimentos infeccionados, escaras de decúbito e feridas cirúrgicas com amplo espectro antibacteriano. Fórmula com gentamicina, sulfadiazina, sulfanilamida, ureia e vitamina A. Uso tópico 1 a 2 vezes ao dia (bisnaga de 50 g).',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · 50 g',
+    originalPrice: 78.9,
+    price: 72.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694385/WhatsApp_Image_2026-12-11_at_8.49.20_AM.jpg',
+    imageAlt:
+      'Vetaglós pomada cicatrizante Vetnil bisnaga de 50 g para cães e gatos',
+  },
+  {
+    id: 'otovet-biofarm-20ml',
+    name: 'Otovet Biofarm – Solução Otológica para Cães e Gatos 20ml',
+    subtitle:
+      'Indicado para cães e gatos no tratamento de otites bacterianas e fúngicas. Ação antibacteriana, antimicótica, anti-inflamatória e analgésica que alivia a dor e o desconforto auricular. Fórmula com enrofloxacina, clotrimazol, dexametasona e lidocaína; uso tópico com bico gotejador (20 mL).',
+    category: 'Saúde & Proteção',
+    tag: 'Cães e Gatos · 20 mL',
+    price: 48.0,
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694385/WhatsApp_Image_2026-12-11_at_8.49.18_AM_1.jpg',
+    imageAlt:
+      'Otovet Biofarm solução otológica para cães e gatos frasco gotejador 20ml',
+  },
+  {
+    id: 'optivet-clean-100ml',
+    name: 'Optivet Clean 100 ml Spray para Limpeza Periocular Vetnil',
+    subtitle:
+      'Indicado para higienização da região periocular de cães e gatos (filhotes, adultos e idosos). Uso tópico com extratos de camomila, calêndula e aloe vera, aplicado com gaze em movimentos suaves. Produto original.',
+    category: 'Saúde & Proteção',
+    tag: 'Promoção de Natal · Original',
+    originalPrice: 83.99,
+    price: 49.9,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/kdbmsk8y/image/upload/v1797694385/WhatsApp_Image_2026-12-11_at_8.49.19_AM.jpg',
+    imageAlt:
+      'Optivet Clean 100 ml spray para limpeza periocular Vetnil para cães e gatos',
   },
   {
     id: 'kit-alimentacao-completa-caes',
