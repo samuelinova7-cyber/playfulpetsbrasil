@@ -359,6 +359,21 @@ export const PRODUCTS: Product[] = [
     image:
       'https://res.cloudinary.com/oxqe07mg/image/upload/v1797695557/WhatsApp_Image_2026-12-11_at_8.48.59_AM.jpg',
     imageAlt:
+      'Biscoito Special Dog Ultralife Original 500g sabor Aveia e Mel para cães adultos (Validade 15.01.27)',
+  },
+  {
+    id: 'biscoito-special-dog-ultralife-500g-natal',
+    name: 'Biscoito Special Dog Ultralife para Cães Adultos Original 500 g',
+    subtitle:
+      'Indicado para cães adultos de todos os portes; auxilia na saúde articular e contribui para o cuidado oral. Sabor Aveia e Mel, sem adição de corante, açúcar ou transgênicos.',
+    category: 'Rações & Petiscos',
+    tag: 'Promoção de Natal · Aveia & Mel',
+    originalPrice: 25.99,
+    price: 16.5,
+    installmentNote: 'em até 2x sem juros no cartão',
+    image:
+      'https://res.cloudinary.com/oxqe07mg/image/upload/v1797033084/WhatsApp_Image_2026-12-11_at_8.49.01_AM.jpg',
+    imageAlt:
       'Biscoito Special Dog Ultralife Original 500g sabor Aveia e Mel para cães adultos',
   },
   {
